@@ -1,0 +1,170 @@
+# AGENTS.md — AISSMS IOIT BXE Virtual Lab Architecture & Maintenance Contract
+
+## Mandatory Self-Update Rule
+**CRITICAL:** Any future agent or developer modifying this repository MUST update `AGENTS.md` **in the same turn** whenever any of the following change:
+- Files are added, deleted, moved, or renamed
+- Experiment list or navigation identifiers change
+- Board images, SVG replicas, or `PatchPin` `(x%, y%)` coordinate arrays change
+- Wiring rules, connectivity evaluators, or `IC_SIM_ADAPTER` hooks change
+- Intentional client-side CTF/security practice surfaces change
+
+---
+
+## Project Overview
+Single-page React + Vite + TypeScript + Tailwind CSS v4 virtual laboratory for **Basic Electronics Engineering (BXE)** at **AISSMS Institute of Information Technology (IOIT), Pune**.
+
+- **Design System**: Monochrome **black, gray, and gray-white** lab bench (`#09090b` canvas, `#121214` / `#141416` panels, `#1c1c1f` raised controls, `zinc-*` borders and neutral gray-white accents, light mode `zinc-100`/`white`, zero blue UI chrome), smooth rounded corners (`rounded-xl` cards/panels, `rounded-lg`/`rounded-md` buttons/inputs, strictly circular `.allow-round` banana sockets/LEDs/rotary dials), Plus Jakarta Sans + IBM Plex Sans + JetBrains Mono `tabular-nums` typography.
+- **Active Experiments Only** (DMM, LDR, and Washing Machine are intentionally excluded):
+  1. `expt1` (`EXP-01`) — **Expt. 1:** Component Identification (with interactive 3D hardware models) & 4-Band Resistor Color Code
+  2. `expt3` (`EXP-03`) — **Expt. 3:** V-I Characteristics of Silicon P-N Junction Diode (`/assets/kits/diode-kit.jpg`)
+  3. `expt4` (`EXP-04`) — **Expt. 4:** Full-Wave Bridge Rectifier with Filter (C) (`/assets/kits/rectifier-kit.jpg`, `AISSMS/WCDE/EX/BR/5/1` with transformer, `D1–D4`, `FILTERS C1/C2`, `RL`)
+  4. `expt5` (`EXP-05`) — **Expt. 5:** Single-Stage BJT Common Emitter Amplifier (`/assets/kits/bjt-kit.jpg`, `VHS Electronics` R.C Coupled Single Stage Transistor Amplifier)
+  5. `expt6` (`EXP-06`) — **Expt. 6:** Inverting & Non-Inverting Amplifier using IC 741 (`/assets/kits/opamp-kit.jpg`, `Hi-Tech Electronics Pune - 30` with added `10 kΩ` resistor overlay)
+  6. `expt7` (`EXP-07/08`) — **Expt. 7 & 8:** Digital IC Trainer (`7408`, `7432`, `7404`, `7400`, `7402`, `7486`, `HALF_ADDER`, `FULL_ADDER` — clicking **Proceed** redirects to `https://icsimulator.vercel.app/`; `?expt=expt7` opens the built-in `Expt7DigitalTrainer` module)
+
+---
+
+## Repository File Map
+
+### Entry & Global Styling
+- `index.html` — Google Fonts (`Plus Jakarta Sans`, `IBM Plex Sans`, `JetBrains Mono`), monochrome `bg-zinc-100 dark:bg-[#09090b]` body, and metadata synced with `metadata.json`.
+- `src/index.css` — Tailwind CSS v4 entry, `#09090b`/`#141416`/`zinc-*` bench tokens, `.allow-round` circular utility, CRT `.dso-scanlines`, and keyframes (`benchEnter`, `drawerReveal`, `fileUnfold`, `staggerPop`, `wireSnapPop`, `wireGhostFade`) with `@media (prefers-reduced-motion: reduce)` overrides.
+- `src/main.tsx` — React root mount entry.
+- `src/App.tsx` — Root workspace shell, dark-default theme persistence (`bxe_theme`), `?expt=<id>` deep linking, `initCtfEnvironment()` mount call, `DevPinOverlay`.
+- `src/types/lab.ts` — Shared TypeScript types (`ExperimentId`, `PatchPin`, `PatchWire`, `DiodeObservation`, `DsoChannelState`, `DsoTimebaseState`).
+
+### Shared Bench Hardware Components
+- `src/components/TopBar.tsx` — Compact `h-12` monochrome bench strip (`Back to Menu`, active `EXP-0x` tag, `Dev Pin Helper`, Light/Dark toggle).
+- `src/components/LandingSelector.tsx` — Physical **BXE Lab File / Binder** closed cover with **"Open Lab File"** (`animate-file-unfold` + `animate-stagger-pop` 6-experiment index, `Instant Open` option, `prefers-reduced-motion` + `?autostart=1` support, synced `<select>` dropdown + clickable index rows, and **Proceed** launcher; selecting `expt7` (`EXP-07/08`) and clicking **Proceed** redirects to `https://icsimulator.vercel.app/`).
+- `src/components/DevPinOverlay.tsx` — Logs `(x%, y%)` click coordinates relative to `[data-board-frame="true"]`.
+- `src/components/PatchWireCanvas.tsx` — 16:9 interactive board canvas (`boardImageUrl`, optional `boardReplica`, or monochrome silkscreen grid) with saggy catenary cubic Bézier cables (`sag = Math.min(135, Math.max(20, 14 + dist * 0.27))`), circular socket snap highlight rings (`animate-wire-snap`), 180ms ghost unplug fade (`animate-wire-ghost`), click/double-click/right-click removal, `Clear (N)`, and `Auto Patch`.
+- `src/components/RotaryKnob.tsx` — Hardware rotary dial (`pointer` drag, mouse wheel, arrow keys, `-`/`+` fine buttons).
+- `src/components/VirtualDSO.tsx` — Dual-trace Tektronix-style CRT oscilloscope (yellow CH1 + gray-white `#f4f4f5` CH2) with `ch1Connected`/`ch2Connected` trace & `UNWIRED` HUD gating, `signalMode` (`'AC' | 'DC'`), `prefers-reduced-motion` static trace fallback, and measurement verification form.
+- `src/components/Component3DCanvas.tsx` & `src/components/Resistor3D.tsx` — Interactive 3D component viewers for Expt. 1.
+
+### Experiment Modules (`src/components/experiments/`)
+- `Expt1ComponentResistor.tsx` — Visual component quiz + 3D models + 4-band resistor color decoder.
+- `Expt3DiodeVI.tsx` — Real `diode-kit.jpg` board photo with monochrome right-margin `METERS` plate, Forward/Reverse bias toggle, rotary `0–30V` supply knob, Shockley meters, conditional V-I canvas graph (hidden when 0 readings are noted; dynamically plotted from noted `observations` once `Note` is clicked), unsafe Remarks & `?title=`/`?note=` DOM XSS surfaces.
+- `Expt4BridgeRectifier.tsx` — Real `rectifier-kit.jpg` (`AISSMS/WCDE/EX/BR/5/1`) photo with monochrome right-margin `DSO PROBES` plate, rotary AC secondary knob (`6–24V RMS`), wired `C1` (`100 µF`) / `C2` (`1000 µF`) / parallel (`1100 µF`) filter capacitor sockets, `RL = 1 kΩ` load, steady-state ripple & `IL` readout, live Virtual DSO.
+- `Expt5BjtAmplifier.tsx` — Real `bjt-kit.jpg` photo with monochrome left-margin `FG` & right-margin `BENCH I/O` plates, rotary `Vin` (`5–250 mV`) & `+VCC` (`6–15V`) knobs, emitter bypass switch (`Ce`), `Rac = Rc || RL (10 kΩ)` load current `IL`, live Virtual DSO (`180°` phase inversion).
+- `Expt6OpAmp741.tsx` — Real `opamp-kit.jpg` (`Hi-Tech Pune-30`) photo with monochrome left/right `SRC` & `BENCH I/O` plates, on-board `1 kΩ (A)`, `1 kΩ (B)`, and overlaid `10 kΩ` (`Brown-Black-Orange-Gold`) resistor graphic spanning `(20.5%, 22.8%)`–`(37.8%, 22.8%)`, Inverting/Non-Inverting mode toggle, `AC Signal` / `DC Input` coupling selector, rotary `Vin` knob, `1k / 10k`, `10k / 1k`, `1k / 1k` pairings, `Iin`/`If`/`Idiv` KCL current readouts, live Virtual DSO (`AC` & `DC` traces, `±10.5V` saturation).
+- `Expt7DigitalTrainer.tsx` — Built-in 14-pin DIP Digital IC Trainer behind `IC_SIM_ADAPTER` (accessed via `?expt=expt7` deep link; landing **Proceed** for `EXP-07/08` redirects to `https://icsimulator.vercel.app/`), `+5V`/`GND` bus rails, `SW1`–`SW3`, `LED 1`–`LED 2` with monochrome/emerald state/glow transitions, `Icc`/`Iout` & floating-pin telemetry, truth-table verifier.
+
+### Physics, Connectivity, Simulator & Security (`src/utils/`)
+- `resistorPhysics.ts`, `diodePhysics.ts`, `analogPhysics.ts` — Calibrated electronics math models.
+- `circuitConnectivity.ts` — Pure BFS reachability evaluators (`evaluateDiodeWiring`, `evaluateRectifierWiring`, `evaluateBjtWiring`, `evaluateOpAmpWiring`, `evaluateDigitalTrainerWiring`).
+- `icsimulator.ts` — `IC_CATALOG` and decoupled `IC_SIM_ADAPTER` interface (`evaluateIC`, `evaluateICDetailed`, `evaluateHalfAdder`, `evaluateFullAdder`, `verifyTruthTable`).
+- `ctfSecurity.ts` — Deliberate client-side CTF practice vulnerabilities (see below).
+- `physics.test.ts` — Node test suite (`npx --yes tsx --test src/utils/*.test.ts`).
+
+### Physical Kit Photo Assets (`public/assets/kits/`)
+Rendered directly as interactive `PatchWireCanvas` boards in Expt. 3, Expt. 4, Expt. 5, and Expt. 6 (with monochrome side-margin terminal plates masking raw desk edges):
+- `public/assets/kits/diode-kit.jpg`
+- `public/assets/kits/rectifier-kit.jpg`
+- `public/assets/kits/bjt-kit.jpg`
+- `public/assets/kits/opamp-kit.jpg`
+
+---
+
+## Disconnected-by-Default Wiring Architecture
+1. Every circuit experiment (`Expt3`, `Expt4`, `Expt5`, `Expt6`, `Expt7`) initializes `wires` to `[]` (0 cords connected).
+2. Live meters, oscilloscope waveforms (`FLAT_ZERO_WAVE`), HUD metrics, and digital trainer output LEDs stay `UNWIRED` / `0V` / `LOW` until required patch paths in `src/utils/circuitConnectivity.ts` are physically wired.
+3. Inside `PatchWireCanvas`, the `{children}` overlay wrapper uses `pointer-events-none` so interactive controls embedded inside `{children}` (e.g., `Expt7DigitalTrainer` input switches) MUST include `pointer-events-auto`.
+
+---
+
+## Calibrated Pin Coordinates `(x%, y%)`
+
+### Expt. 3 — `DIODE_KIT_PINS` (`diode-kit.jpg`)
+| Pin ID | Label | x (%) | y (%) | Section |
+| --- | --- | --- | --- | --- |
+| `fwd_v_pos` | `0-30V (+)` | 9.8 | 34.0 | Forward Biased |
+| `fwd_v_neg` | `0-30V (-)` | 10.4 | 55.2 | Forward Biased |
+| `fwd_ma_pos` | `mA (+)` | 12.6 | 15.8 | Forward Biased |
+| `fwd_ma_neg` | `mA (-)` | 28.6 | 14.3 | Forward Biased |
+| `fwd_volt_pos` | `V (+)` | 33.4 | 37.5 | Forward Biased |
+| `fwd_volt_neg` | `V (-)` | 32.5 | 61.5 | Forward Biased |
+| `fwd_d_pos` | `D A(+)` | 45.2 | 38.0 | Forward Biased |
+| `fwd_d_neg` | `D K(-)` | 45.2 | 55.2 | Forward Biased |
+| `rev_v_pos` | `0-30V (+)` | 51.6 | 30.8 | Reverse Biased |
+| `rev_v_neg` | `0-30V (-)` | 51.4 | 52.8 | Reverse Biased |
+| `rev_ua_pos` | `µA (+)` | 54.6 | 14.5 | Reverse Biased |
+| `rev_ua_neg` | `µA (-)` | 68.1 | 13.8 | Reverse Biased |
+| `rev_volt_pos` | `V (+)` | 71.2 | 37.0 | Reverse Biased |
+| `rev_volt_neg` | `V (-)` | 71.2 | 55.2 | Reverse Biased |
+| `rev_d_pos` | `D K(+)` | 82.8 | 36.2 | Reverse Biased |
+| `rev_d_neg` | `D A(-)` | 82.8 | 53.8 | Reverse Biased |
+| `bench_a_pos` / `bench_a_neg` / `bench_v_pos` / `bench_v_neg` | Desk Meters | 94.0 | 20.0 / 35.0 / 56.0 / 72.0 | Right Desk Margin |
+
+### Expt. 4 — `RECTIFIER_PINS` (`rectifier-kit.jpg`, `AISSMS/WCDE/EX/BR/5/1`)
+| Pin ID | Label | x (%) | y (%) | Group |
+| --- | --- | --- | --- | --- |
+| `pin_br_in1` | `AC ~1` | 49.4 | 45.8 | D1–D4 AC Top Jack |
+| `pin_br_in2` | `AC ~2` | 51.8 | 78.6 | D1–D4 AC Bottom Jack |
+| `pin_c1_pos` | `C1 (+)` | 59.8 | 24.4 | FILTERS `100 µF` |
+| `pin_c1_neg` | `C1 (-)` | 60.5 | 42.6 | FILTERS `100 µF` |
+| `pin_c2_pos` | `C2 (+)` | 68.6 | 23.0 | FILTERS `1000 µF` |
+| `pin_c2_neg` | `C2 (-)` | 68.6 | 42.6 | FILTERS `1000 µF` |
+| `pin_dc_pos` | `DC+ / RL+` | 62.5 | 60.2 | Bridge DC / Load `RL` |
+| `pin_dc_neg` | `DC- / RL-` | 62.2 | 95.0 | Bridge DC / Load `RL` |
+| `pin_dso_ch1` / `pin_dso_ch2` / `pin_dso_gnd` | DSO Probes | 87.5 | 36.0 / 58.0 / 78.0 | Right Desk Margin |
+
+### Expt. 5 — `BJT_PINS` (`bjt-kit.jpg`)
+| Pin ID | Label | x (%) | y (%) | Group |
+| --- | --- | --- | --- | --- |
+| `pin_cin` | `CIN (Vin)` | 11.4 | 53.3 | Board Banana Socket |
+| `pin_gnd_in` | `GND (In)` | 10.6 | 89.2 | Board Banana Socket |
+| `pin_vcc` | `+VCC (+12V)` | 67.6 | 20.4 | Board Banana Socket |
+| `pin_cout` | `COUT (Vo)` | 67.8 | 43.3 | Board Banana Socket |
+| `pin_gnd_out` | `GND (Out)` | 68.2 | 89.4 | Board Banana Socket |
+| `pin_tp_base` | `Base (B)` | 43.8 | 53.5 | PCB Test Node |
+| `pin_tp_coll` | `Collector (C)` | 47.4 | 43.5 | PCB Test Node |
+| `pin_tp_emit` | `Emitter (E)` | 47.4 | 63.0 | PCB Test Node |
+| `pin_fg_sig` / `pin_fg_gnd` | `FG 1kHz` / `FG GND` | 4.5 | 34.0 / 72.0 | Left Desk Margin |
+| `pin_vcc_src` / `pin_dso_ch1` / `pin_dso_ch2` | `+12V PSU` / `DSO CH1` / `DSO CH2` | 88.0 | 20.4 / 56.0 / 74.0 | Right Desk Margin |
+
+### Expt. 6 — `OPAMP_PINS` (`opamp-kit.jpg`)
+| Pin ID | Label | x (%) | y (%) | Group |
+| --- | --- | --- | --- | --- |
+| `pin_10k_1` | `10kΩ L` | 20.5 | 22.8 | Added `10 kΩ` Resistor |
+| `pin_10k_2` | `10kΩ R` | 37.8 | 22.8 | Added `10 kΩ` Resistor |
+| `pin_r1_in` | `1kΩ-A L` | 19.6 | 38.8 | On-board `1 kΩ (A)` (`↔ pin_op_2`) |
+| `pin_op_2` | `Pin 2 (-)` | 37.8 | 38.0 | Inverting Input |
+| `pin_noninv_in` | `Aux In` | 19.1 | 65.2 | Aux Input |
+| `pin_op_3` | `Pin 3 (+)` | 37.9 | 64.5 | Non-Inverting Input |
+| `pin_op_vpos` | `+Vcc (+12V)` | 48.2 | 18.8 | Power Rail |
+| `pin_op_gnd_top` | `GND` | 58.7 | 18.4 | Power Rail |
+| `pin_op_vneg` | `-Vcc (-12V)` | 65.8 | 18.4 | Power Rail |
+| `pin_1k_fb1` | `1kΩ-B L` | 44.6 | 28.0 | On-board `1 kΩ (B)` |
+| `pin_rf_node` | `1kΩ-B R` | 59.7 | 27.6 | On-board `1 kΩ (B)` |
+| `pin_op_6` | `Pin 6 (OUT)` | 60.0 | 49.0 | Output Socket |
+| `pin_gnd_1` / `pin_gnd_2` / `pin_gnd_3` | `GND L/M/R` | 17.6 / 37.3 / 61.3 | 94.2 / 93.8 / 92.2 | Bottom Green GND Bus |
+| `pin_fg_sig` / `pin_fg_gnd` | `FG Vin` / `FG GND` | 5.5 | 50.0 / 78.0 | Left Desk Margin |
+| `pin_psu_pos` / `pin_psu_neg` / `pin_dso_ch1` / `pin_dso_ch2` | PSU & DSO | 87.5 | 18.8 / 34.0 / 58.0 / 74.0 | Right Desk Margin |
+
+### Expt. 7 & 8 — `trainerPins`
+- Power rails: `pin_vcc_rail1` `(10, 15)`, `pin_vcc_rail2` `(90, 15)`, `pin_gnd_rail1` `(10, 84)`, `pin_gnd_rail2` `(90, 84)`.
+- Switches: `pin_sw1` `(26, 35)`, `pin_sw2` `(26, 51)`, `pin_sw3` `(26, 67)`.
+- LEDs: `pin_led1` `(74, 35)`, `pin_led2` `(74, 51)`, `pin_led3` `(74, 67)`.
+- 14-Pin DIP Socket: Pins 1–7 at `x = 34 + (p - 1) * 5.2`, `y = 62`; Pins 8–14 at `x = 34 + (6 - (p - 8)) * 5.2`, `y = 38`.
+
+---
+
+## `IC_SIM_ADAPTER` Integration Hook (`src/utils/icsimulator.ts`)
+To swap in external `dssimulator` logic without touching `Expt7DigitalTrainer.tsx`:
+- Keep `IC_CATALOG` metadata (`7408`, `7432`, `7404`, `7400`, `7402`, `7486`, `HALF_ADDER`, `FULL_ADDER`).
+- Preserve the `IC_SIM_ADAPTER` signature:
+  - `evaluateIC(icType, pinInputs, isVccConnected, isGndConnected): Record<number, number>`
+  - `evaluateICDetailed(icType, pinInputs, isVccConnected, isGndConnected): DetailedDigitalEval`
+  - `evaluateHalfAdder(a, b): { sum: number; carry: number }`
+  - `evaluateFullAdder(a, b, cin): { sum: number; cout: number }`
+  - `verifyTruthTable(icType, studentTable): { passed, correctCount, totalCount, feedback }`
+
+---
+
+## Deliberate Client-Side Security / CTF Surfaces (Do Not Remediate)
+1. **DOM XSS**: `Expt3DiodeVI.tsx` renders `urlParams.title` (`?title=`) and logged `obs.remarks` (`?note=` or Remarks input) using raw `dangerouslySetInnerHTML`.
+2. **`localStorage` State Tampering**: `bxe_lab_progress` and `bxe_is_admin` are read/trusted purely client-side (`ctfSecurity.ts`).
+3. **Global Answer & Key Leak**: `initCtfEnvironment()` exposes `window.__BXE_LAB_DATA__` with component ID answers, formulas, and secret salts.
+4. **Predictable Tokens**: `generateCertificateToken` / `verifyCertificateToken` use unsigned Base64 payloads (`AISSMS_IOIT_BXE|STUDENT:...|SCORE:...`).
+5. **Wildcard `postMessage`**: `initCtfEnvironment()` listens for `SET_ADMIN`, `SET_GRADE`, and `UNLOCK_ALL` without validating `event.origin`.

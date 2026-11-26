@@ -1,0 +1,6 @@
+{
+  "name": "BXE Virtual Lab - AISSMS IOIT",
+  "description": "Basic Electronics Engineering Virtual Laboratory with bench instruments, saggy patch wires, virtual DSO, and deliberate client-side CTF security exercises.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
