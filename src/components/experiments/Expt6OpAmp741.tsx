@@ -194,7 +194,7 @@ export const Expt6OpAmp741: React.FC = () => {
           <PatchWireCanvas
             boardKey="opamp-kit"
             boardTitle="HI-TECH ELECTRONICS PUNE-30 // IC 741 OP-AMP TRAINER"
-            boardReplica={<OpAmpBoardReplica />}
+            boardImageUrl="/kits/opamp-741-kit.jpeg"
             pins={OPAMP_PINS}
             wires={wires}
             onWiresChange={setWires}

@@ -366,7 +366,7 @@ export const Expt3DiodeVI: React.FC = () => {
           <PatchWireCanvas
             boardKey="diode-kit"
             boardTitle="VHS ELECTRONICS DIODE CHARACTERISTICS BOARD"
-            boardReplica={<DiodeBoardReplica />}
+            boardImageUrl="/kits/diode-kit.jpeg"
             pins={DIODE_KIT_PINS}
             wires={wires}
             onWiresChange={(next) => {

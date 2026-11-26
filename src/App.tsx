@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ExperimentId } from './types/lab';
 import { TopBar } from './components/TopBar';
 import { LandingSelector, EXPERIMENTS_CATALOG } from './components/LandingSelector';
-import { DevPinOverlay } from './components/DevPinOverlay';
+import { UserManualModal } from './components/UserManualModal';
 import { Expt1ComponentResistor } from './components/experiments/Expt1ComponentResistor';
 import { Expt3DiodeVI } from './components/experiments/Expt3DiodeVI';
 import { Expt4BridgeRectifier } from './components/experiments/Expt4BridgeRectifier';
@@ -24,7 +24,8 @@ export function App() {
     }
     return null;
   });
-  const [devPinHelper, setDevPinHelper] = useState(false);
+
+  const [isUserManualOpen, setIsUserManualOpen] = useState(false);
 
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
@@ -142,8 +143,7 @@ export function App() {
         activeExperiment={activeExperiment}
         activeExperimentCode={activeMeta?.code}
         onBackToMenu={handleReturnToHomepage}
-        devPinHelper={devPinHelper}
-        onToggleDevPinHelper={() => setDevPinHelper((prev) => !prev)}
+        onOpenUserManual={() => setIsUserManualOpen(true)}
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
       />
@@ -158,7 +158,7 @@ export function App() {
         )}
       </main>
 
-      <DevPinOverlay active={devPinHelper} />
+      <UserManualModal isOpen={isUserManualOpen} onClose={() => setIsUserManualOpen(false)} />
     </div>
   );
 }

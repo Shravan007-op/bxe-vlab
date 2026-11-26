@@ -145,7 +145,7 @@ export const Expt4BridgeRectifier: React.FC = () => {
           <PatchWireCanvas
             boardKey="rectifier-kit"
             boardTitle="BRIDGE RECTIFIER WITH FILTER (C) // AISSMS/WCDE/EX/BR/5/1"
-            boardReplica={<RectifierBoardReplica />}
+            boardImageUrl="/kits/bridge-rectifier-kit.jpeg"
             pins={RECTIFIER_PINS}
             wires={wires}
             onWiresChange={setWires}

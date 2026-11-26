@@ -116,7 +116,7 @@ export const Expt5BjtAmplifier: React.FC = () => {
           <PatchWireCanvas
             boardKey="bjt-kit"
             boardTitle="VHS ELECTRONICS R.C COUPLED BJT CE AMPLIFIER"
-            boardReplica={<BjtBoardReplica />}
+            boardImageUrl="/kits/bjt-ce-kit.jpeg"
             pins={BJT_PINS}
             wires={wires}
             onWiresChange={setWires}

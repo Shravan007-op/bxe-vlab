@@ -1,13 +1,12 @@
 import React from 'react';
 import { ExperimentId } from '../types/lab';
-import { ArrowLeft, Crosshair, Image as ImageIcon, Moon, Sun } from 'lucide-react';
+import { ArrowLeft, BookOpen, Image as ImageIcon, Moon, Sun } from 'lucide-react';
 
 interface TopBarProps {
   activeExperiment: ExperimentId | null;
   activeExperimentCode?: string;
   onBackToMenu: () => void;
-  devPinHelper: boolean;
-  onToggleDevPinHelper: () => void;
+  onOpenUserManual: () => void;
   hasPhotoRef?: boolean;
   onOpenPhotoRef?: () => void;
   theme: 'dark' | 'light';
@@ -18,16 +17,12 @@ export const TopBar: React.FC<TopBarProps> = ({
   activeExperiment,
   activeExperimentCode,
   onBackToMenu,
-  devPinHelper,
-  onToggleDevPinHelper,
+  onOpenUserManual,
   hasPhotoRef,
   onOpenPhotoRef,
   theme,
   onToggleTheme,
 }) => {
-  const showWiringControls =
-    activeExperiment !== null && activeExperiment !== 'expt1' && activeExperiment !== 'expt7';
-
   return (
     <header className="w-full h-12 bg-zinc-50 dark:bg-[#121214] border-b border-zinc-300 dark:border-zinc-800 sticky top-0 z-40">
       <div className="max-w-[1440px] mx-auto h-full px-4 flex items-center justify-between gap-3">
@@ -68,21 +63,15 @@ export const TopBar: React.FC<TopBarProps> = ({
             </button>
           )}
 
-          {showWiringControls && (
-            <button
-              type="button"
-              onClick={onToggleDevPinHelper}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono font-semibold uppercase rounded-lg border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                devPinHelper
-                  ? 'bg-zinc-900 text-zinc-100 border-zinc-900 dark:bg-zinc-200 dark:text-zinc-950 dark:border-zinc-200'
-                  : 'bg-white hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700'
-              }`}
-              title="Toggle board (x%, y%) pin coordinate helper"
-            >
-              <Crosshair className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Dev Pin Helper</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={onOpenUserManual}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono font-semibold uppercase rounded-lg bg-white hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            title="Open detailed user manual & lab instructions"
+          >
+            <BookOpen className="w-3.5 h-3.5 text-amber-500" />
+            <span className="hidden sm:inline">User Manual</span>
+          </button>
 
           <button
             type="button"

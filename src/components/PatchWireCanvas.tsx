@@ -316,11 +316,11 @@ export const PatchWireCanvas: React.FC<PatchWireCanvasProps> = ({
                   onClick={() => handlePinClick(pin.id)}
                   onMouseEnter={() => setHoverPinId(pin.id)}
                   onMouseLeave={() => setHoverPinId(null)}
-                  className={`allow-round relative flex items-center justify-center w-6 h-6 cursor-pointer transition-transform ${
+                  className={`allow-round relative flex items-center justify-center w-5 h-5 cursor-pointer transition-transform ${
                     isSelected
                       ? 'scale-125'
                       : isHovered
-                      ? 'scale-115'
+                      ? 'scale-120'
                       : 'hover:scale-110'
                   }`}
                   title={`${pin.label}${isConnected ? ' (Wired)' : ' (Click to patch)'}`}
@@ -328,23 +328,41 @@ export const PatchWireCanvas: React.FC<PatchWireCanvasProps> = ({
                 >
                   {isSnapped && (
                     <span
-                      className="allow-round animate-wire-snap absolute inset-0 border-2 pointer-events-none"
+                      className="allow-round animate-wire-snap absolute -inset-1 border-2 rounded-full pointer-events-none"
                       style={{ borderColor: ringColor }}
                     />
                   )}
+                  {/* Subtle, realistic socket ring blending naturally into the hardware photo */}
                   <span
-                    className={`allow-round w-4 h-4 border-2 flex items-center justify-center shadow-sm transition-colors ${
-                      isSelected ? 'ring-2 ring-[#efe6d5]' : ''
+                    className={`allow-round w-4 h-4 rounded-full border flex items-center justify-center transition-all ${
+                      isSelected
+                        ? 'ring-2 ring-amber-400 border-amber-300 bg-amber-400/30'
+                        : isHovered
+                        ? 'ring-2 ring-white/70 border-white bg-white/20'
+                        : isConnected
+                        ? 'border-white/60 shadow-md'
+                        : 'border-white/35 bg-black/35 backdrop-blur-[0.5px] hover:border-white/70'
                     }`}
                     style={{
-                      backgroundColor: '#0f1f17',
-                      borderColor: isSelected ? '#efe6d5' : ringColor,
+                      borderColor: isSelected
+                        ? '#f59e0b'
+                        : isHovered
+                        ? '#ffffff'
+                        : isConnected
+                        ? ringColor
+                        : undefined,
+                      backgroundColor: isConnected ? `${ringColor}33` : undefined,
                     }}
                   >
+                    {/* Dark center bore hole or inserted plug */}
                     <span
-                      className="allow-round w-1.5 h-1.5 transition-colors"
+                      className={`allow-round rounded-full transition-transform ${
+                        isConnected
+                          ? 'w-2 h-2 shadow-sm'
+                          : 'w-1.5 h-1.5 bg-black/90 shadow-inner'
+                      }`}
                       style={{
-                        backgroundColor: isConnected ? ringColor : '#4b6b58',
+                        backgroundColor: isConnected ? ringColor : undefined,
                       }}
                     />
                   </span>
