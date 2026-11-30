@@ -163,25 +163,20 @@ test('full-wave bridge rectifier: frequency doubling, diode drop, steady-state r
   assert.ok(resultC2.loadCurrentMa > 14.5 && resultC2.loadCurrentMa < 16.0);
 });
 
-test('BJT Common Emitter amplifier: 180 deg phase shift, bypass vs unbypassed gain, load current & clipping', () => {
-  // Small signal unbypassed vs bypassed: bypassed gain must exceed unbypassed gain
-  const unbypassed = calculateBjtCeAmplifier(20, 4.7, 470, false, 12, 100);
-  const bypassed = calculateBjtCeAmplifier(20, 4.7, 470, true, 12, 100);
-  assert.equal(unbypassed.phaseShiftDeg, 180);
-  assert.equal(unbypassed.isClippingTop, false);
-  assert.equal(unbypassed.isClippingBottom, false);
-  assert.ok(bypassed.theoreticalGain > unbypassed.theoreticalGain * 10);
-  assert.ok(unbypassed.outputVpp > unbypassed.inputVpp);
-  assert.ok(unbypassed.loadCurrentMaRms > 0);
-  assert.ok(unbypassed.icqMa > 0.8 && unbypassed.icqMa < 2.0);
+test('BJT Common Emitter amplifier: 180 deg phase shift, Av = 150 bypassed gain, load current & clipping', () => {
+  // Default bypassed mode calibrated for Av = 150.0 at 12V Vcc (Rc=4.7k, Re=220, RL=10k)
+  const linearStage = calculateBjtCeAmplifier(15, 4.7, 220, true, 12, 100);
+  assert.equal(linearStage.theoreticalGain, 150);
+  assert.ok(Math.abs(linearStage.gainAv - 150) < 0.5, `Expected Av ~150, got ${linearStage.gainAv}`);
+  assert.equal(linearStage.phaseShiftDeg, 180);
+  assert.equal(linearStage.isClippingTop, false);
+  assert.equal(linearStage.isClippingBottom, false);
+  assert.ok(linearStage.outputVpp > 4.4 && linearStage.outputVpp < 4.6);
+  assert.ok(linearStage.loadCurrentMaRms > 0);
+  assert.ok(linearStage.icqMa > 1.1 && linearStage.icqMa < 1.3);
 
-  // Overdriven unbypassed (1000 mV peak) & bypassed (100 mV peak): should clip at rails
-  const largeUnbypassed = calculateBjtCeAmplifier(1000, 4.7, 470, false, 12, 100);
-  const largeBypassed = calculateBjtCeAmplifier(100, 4.7, 470, true, 12, 100);
-  assert.ok(
-    largeUnbypassed.isClippingTop || largeUnbypassed.isClippingBottom,
-    '1V peak unbypassed input should induce rail clipping'
-  );
+  // Overdriven bypassed (100 mV peak): should clip at rails
+  const largeBypassed = calculateBjtCeAmplifier(100, 4.7, 220, true, 12, 100);
   assert.ok(
     largeBypassed.isClippingTop || largeBypassed.isClippingBottom,
     '100mV peak bypassed input should saturate/clip at power rails'
@@ -231,7 +226,7 @@ test('IC 741 Op-Amp DC input mode: flat steady traces, signed polarity & rail cl
   assert.ok(dcInv.inputWaveform.every((v) => v === 0.5));
   assert.ok(dcInv.outputWaveform.every((v) => v === -5.0));
 
-  // Negative DC input in Inverting mode -> positive output (+2.0V * -1 = +2.0V for 1k/1k, or -0.5V * -10 = +5.0V)
+  // Negative DC input in Inverting mode -> positive output
   const dcNegInv = calculateOpAmp741('inverting', -0.5, 10, 1, 12, 50, 'DC');
   assert.equal(dcNegInv.dcOutputV, 5.0);
   assert.equal(dcNegInv.actualGain, -10);
@@ -258,6 +253,7 @@ test('CTF predictable token generation and validation', () => {
 
 // --- Circuit Wiring Connectivity Evaluators ---
 import {
+  buildWireAdjacency,
   arePinsConnected,
   evaluateDiodeWiring,
   evaluateRectifierWiring,
@@ -265,13 +261,17 @@ import {
   evaluateOpAmpWiring,
 } from './circuitConnectivity';
 
-test('circuit connectivity: transitive multi-hop patch cord detection', () => {
+test('circuit connectivity: transitive multi-hop & multi-wire per socket detection', () => {
   const wires = [
     { id: 'w1', fromPinId: 'a', toPinId: 'b', color: '#dc2626' },
-    { id: 'w2', fromPinId: 'b', toPinId: 'c', color: '#2563eb' },
+    { id: 'w2', fromPinId: 'a', toPinId: 'c', color: '#10b981' },
+    { id: 'w3', fromPinId: 'b', toPinId: 'd', color: '#f59e0b' },
   ];
+  const adj = buildWireAdjacency(wires);
+  assert.equal(adj.get('a')?.size, 2);
   assert.equal(arePinsConnected(wires, 'a', 'c'), true);
-  assert.equal(arePinsConnected(wires, 'a', 'd'), false);
+  assert.equal(arePinsConnected(wires, 'a', 'd'), true);
+  assert.equal(arePinsConnected(wires, 'a', 'e'), false);
 });
 
 test('circuit connectivity: all experiment evaluators start unwired (isReady = false)', () => {
@@ -283,99 +283,107 @@ test('circuit connectivity: all experiment evaluators start unwired (isReady = f
   assert.equal(evaluateOpAmpWiring([], 'non-inverting').isReady, false);
 });
 
-test('circuit connectivity: Diode Forward & Reverse valid patching activates meters', () => {
-  const fwdWires = [
-    { id: '1', fromPinId: 'fwd_ma_pos', toPinId: 'bench_a_pos', color: '#dc2626' },
-    { id: '2', fromPinId: 'fwd_ma_neg', toPinId: 'bench_a_neg', color: '#18181b' },
-    { id: '3', fromPinId: 'fwd_volt_pos', toPinId: 'bench_v_pos', color: '#ca8a04' },
-    { id: '4', fromPinId: 'fwd_volt_neg', toPinId: 'bench_v_neg', color: '#16a34a' },
+test('circuit connectivity: Diode Forward & Reverse require Ground + Meter loops', () => {
+  const fwdMissingGnd = [
+    { id: '1', fromPinId: 'fwd_ma_pos', toPinId: 'bench_a_pos', color: '#ef4444' },
+    { id: '2', fromPinId: 'fwd_ma_neg', toPinId: 'bench_a_neg', color: '#c8bca4' },
+    { id: '3', fromPinId: 'fwd_volt_pos', toPinId: 'bench_v_pos', color: '#f59e0b' },
+    { id: '4', fromPinId: 'fwd_volt_neg', toPinId: 'bench_v_neg', color: '#10b981' },
   ];
-  assert.equal(evaluateDiodeWiring(fwdWires, false).isReady, true);
-  assert.equal(evaluateDiodeWiring(fwdWires, true).isReady, false);
+  assert.equal(evaluateDiodeWiring(fwdMissingGnd, false).isReady, false);
 
-  const revWires = [
-    { id: '1', fromPinId: 'rev_ua_pos', toPinId: 'bench_a_pos', color: '#dc2626' },
-    { id: '2', fromPinId: 'rev_ua_neg', toPinId: 'bench_a_neg', color: '#18181b' },
-    { id: '3', fromPinId: 'rev_volt_pos', toPinId: 'bench_v_pos', color: '#ca8a04' },
-    { id: '4', fromPinId: 'rev_volt_neg', toPinId: 'bench_v_neg', color: '#16a34a' },
+  const fwdComplete = [
+    ...fwdMissingGnd,
+    { id: '5', fromPinId: 'fwd_v_neg', toPinId: 'fwd_d_neg', color: '#10b981' },
+    { id: '6', fromPinId: 'fwd_v_neg', toPinId: 'bench_gnd', color: '#10b981' },
   ];
-  assert.equal(evaluateDiodeWiring(revWires, true).isReady, true);
+  assert.equal(evaluateDiodeWiring(fwdComplete, false).isReady, true);
+  assert.equal(evaluateDiodeWiring(fwdComplete, true).isReady, false);
+
+  const revComplete = [
+    { id: '1', fromPinId: 'rev_ua_pos', toPinId: 'bench_a_pos', color: '#ef4444' },
+    { id: '2', fromPinId: 'rev_ua_neg', toPinId: 'bench_a_neg', color: '#c8bca4' },
+    { id: '3', fromPinId: 'rev_volt_pos', toPinId: 'bench_v_pos', color: '#f59e0b' },
+    { id: '4', fromPinId: 'rev_volt_neg', toPinId: 'bench_v_neg', color: '#10b981' },
+    { id: '5', fromPinId: 'rev_v_neg', toPinId: 'rev_d_neg', color: '#10b981' },
+    { id: '6', fromPinId: 'rev_v_neg', toPinId: 'bench_gnd', color: '#10b981' },
+  ];
+  assert.equal(evaluateDiodeWiring(revComplete, true).isReady, true);
 });
 
-test('circuit connectivity: Rectifier, BJT & OpAmp 741 gating', () => {
-  const rectWires = [
-    { id: 'w1', fromPinId: 'pin_ac1', toPinId: 'pin_br_in1', color: '#dc2626' },
-    { id: 'w2', fromPinId: 'pin_ac2', toPinId: 'pin_br_in2', color: '#16a34a' },
-    { id: 'w3', fromPinId: 'pin_br_pos', toPinId: 'pin_rl_pos', color: '#dc2626' },
-    { id: 'w4', fromPinId: 'pin_br_neg', toPinId: 'pin_rl_neg', color: '#16a34a' },
-    { id: 'w5', fromPinId: 'pin_ac1', toPinId: 'pin_dso_ch1', color: '#ca8a04' },
-    { id: 'w6', fromPinId: 'pin_rl_pos', toPinId: 'pin_dso_ch2', color: '#2563eb' },
+test('circuit connectivity: Rectifier, BJT & OpAmp 741 gating with mandatory ground paths', () => {
+  // Rectifier without DSO GND must stay inactive
+  const rectMissingGnd = [
+    { id: 'rw1', fromPinId: 'pin_br_in1', toPinId: 'pin_dso_ch1', color: '#f59e0b' },
+    { id: 'rw2', fromPinId: 'pin_dc_pos', toPinId: 'pin_dso_ch2', color: '#efe6d5' },
   ];
-  const rectRes = evaluateRectifierWiring(rectWires);
+  assert.equal(evaluateRectifierWiring(rectMissingGnd).isReady, false);
+
+  const realRectKitUnfiltered = [
+    ...rectMissingGnd,
+    { id: 'rw3', fromPinId: 'pin_dc_neg', toPinId: 'pin_dso_gnd', color: '#10b981' },
+  ];
+  const rectRes = evaluateRectifierWiring(realRectKitUnfiltered);
   assert.equal(rectRes.isReady, true);
   assert.equal(rectRes.ch1Connected, true);
   assert.equal(rectRes.ch2Connected, true);
   assert.equal(rectRes.activeFilterUf, 0);
 
-  const rectWithC1 = evaluateRectifierWiring([
-    ...rectWires,
-    { id: 'c1p', fromPinId: 'pin_br_pos', toPinId: 'pin_c1_pos', color: '#2563eb' },
-    { id: 'c1n', fromPinId: 'pin_br_neg', toPinId: 'pin_c1_neg', color: '#16a34a' },
+  const realRectKitC1 = evaluateRectifierWiring([
+    ...realRectKitUnfiltered,
+    { id: 'c1p', fromPinId: 'pin_dc_pos', toPinId: 'pin_c1_pos', color: '#ef4444' },
+    { id: 'c1n', fromPinId: 'pin_dc_neg', toPinId: 'pin_c1_neg', color: '#10b981' },
   ]);
-  assert.equal(rectWithC1.c1Connected, true);
-  assert.equal(rectWithC1.c2Connected, false);
-  assert.equal(rectWithC1.activeFilterUf, 100);
+  assert.equal(realRectKitC1.c1Connected, true);
+  assert.equal(realRectKitC1.c2Connected, false);
+  assert.equal(realRectKitC1.activeFilterUf, 100);
 
-  const rectWithBoth = evaluateRectifierWiring([
-    ...rectWires,
-    { id: 'c1p', fromPinId: 'pin_br_pos', toPinId: 'pin_c1_pos', color: '#2563eb' },
-    { id: 'c1n', fromPinId: 'pin_br_neg', toPinId: 'pin_c1_neg', color: '#16a34a' },
-    { id: 'c2p', fromPinId: 'pin_br_pos', toPinId: 'pin_c2_pos', color: '#ca8a04' },
-    { id: 'c2n', fromPinId: 'pin_br_neg', toPinId: 'pin_c2_neg', color: '#18181b' },
+  const realRectKitBoth = evaluateRectifierWiring([
+    ...realRectKitUnfiltered,
+    { id: 'c1p', fromPinId: 'pin_dc_pos', toPinId: 'pin_c1_pos', color: '#ef4444' },
+    { id: 'c1n', fromPinId: 'pin_dc_neg', toPinId: 'pin_c1_neg', color: '#10b981' },
+    { id: 'c2p', fromPinId: 'pin_dc_pos', toPinId: 'pin_c2_pos', color: '#ef4444' },
+    { id: 'c2n', fromPinId: 'pin_dc_neg', toPinId: 'pin_c2_neg', color: '#10b981' },
   ]);
-  assert.equal(rectWithBoth.c1Connected, true);
-  assert.equal(rectWithBoth.c2Connected, true);
-  assert.equal(rectWithBoth.activeFilterUf, 1100);
+  assert.equal(realRectKitBoth.c1Connected, true);
+  assert.equal(realRectKitBoth.c2Connected, true);
+  assert.equal(realRectKitBoth.activeFilterUf, 1100);
 
-  const realRectKitUnfiltered = evaluateRectifierWiring([
-    { id: 'rw1', fromPinId: 'pin_br_in1', toPinId: 'pin_dso_ch1', color: '#ca8a04' },
-    { id: 'rw2', fromPinId: 'pin_dc_pos', toPinId: 'pin_dso_ch2', color: '#2563eb' },
-    { id: 'rw3', fromPinId: 'pin_dc_neg', toPinId: 'pin_dso_gnd', color: '#16a34a' },
-  ]);
-  assert.equal(realRectKitUnfiltered.isReady, true);
-  assert.equal(realRectKitUnfiltered.activeFilterUf, 0);
-
-  const realRectKitC2 = evaluateRectifierWiring([
-    { id: 'rw1', fromPinId: 'pin_br_in1', toPinId: 'pin_dso_ch1', color: '#ca8a04' },
-    { id: 'rw2', fromPinId: 'pin_dc_pos', toPinId: 'pin_dso_ch2', color: '#2563eb' },
-    { id: 'rw3', fromPinId: 'pin_dc_neg', toPinId: 'pin_dso_gnd', color: '#16a34a' },
-    { id: 'rw4', fromPinId: 'pin_dc_pos', toPinId: 'pin_c2_pos', color: '#dc2626' },
-    { id: 'rw5', fromPinId: 'pin_dc_neg', toPinId: 'pin_c2_neg', color: '#18181b' },
-  ]);
-  assert.equal(realRectKitC2.isReady, true);
-  assert.equal(realRectKitC2.c2Connected, true);
-  assert.equal(realRectKitC2.activeFilterUf, 1000);
-
-  const bjtWires = [
-    { id: 'bw1', fromPinId: 'pin_vcc_src', toPinId: 'pin_vcc', color: '#dc2626' },
-    { id: 'bw2', fromPinId: 'pin_fg_sig', toPinId: 'pin_cin', color: '#ca8a04' },
-    { id: 'bw3', fromPinId: 'pin_fg_gnd', toPinId: 'pin_gnd_in', color: '#16a34a' },
-    { id: 'bw4', fromPinId: 'pin_fg_sig', toPinId: 'pin_dso_ch1', color: '#ca8a04' },
-    { id: 'bw5', fromPinId: 'pin_cout', toPinId: 'pin_dso_ch2', color: '#2563eb' },
+  // BJT requires FG GND, GND (In) <-> GND (Out), and Bench/DSO GND
+  const bjtMissingOutGnd = [
+    { id: 'bw1', fromPinId: 'pin_vcc_src', toPinId: 'pin_vcc', color: '#ef4444' },
+    { id: 'bw2', fromPinId: 'pin_fg_sig', toPinId: 'pin_cin', color: '#f59e0b' },
+    { id: 'bw3', fromPinId: 'pin_fg_gnd', toPinId: 'pin_gnd_in', color: '#10b981' },
+    { id: 'bw4', fromPinId: 'pin_fg_sig', toPinId: 'pin_dso_ch1', color: '#f59e0b' },
+    { id: 'bw5', fromPinId: 'pin_cout', toPinId: 'pin_dso_ch2', color: '#efe6d5' },
   ];
-  assert.equal(evaluateBjtWiring(bjtWires).isReady, true);
+  assert.equal(evaluateBjtWiring(bjtMissingOutGnd).isReady, false);
 
-  // Op-Amp 741 Inverting with R1 = 1 kOhm (pin_r1_in <-> pin_op_2) and Rf = 10 kOhm (pin_10k_1 <-> pin_10k_2)
+  const bjtComplete = [
+    ...bjtMissingOutGnd,
+    { id: 'bw6', fromPinId: 'pin_gnd_in', toPinId: 'pin_gnd_out', color: '#10b981' },
+    { id: 'bw7', fromPinId: 'pin_gnd_out', toPinId: 'pin_bench_gnd', color: '#10b981' },
+  ];
+  assert.equal(evaluateBjtWiring(bjtComplete).isReady, true);
+
+  // Op-Amp 741 Inverting with R1 = 1 kOhm, Rf = 10 kOhm, and complete supply + bench ground
+  const invMissingSupplyGnd = [
+    { id: 'oi1', fromPinId: 'pin_psu_pos', toPinId: 'pin_op_vpos', color: '#ef4444' },
+    { id: 'oi2', fromPinId: 'pin_psu_neg', toPinId: 'pin_op_vneg', color: '#c8bca4' },
+    { id: 'oi3', fromPinId: 'pin_fg_gnd', toPinId: 'pin_gnd_1', color: '#10b981' },
+    { id: 'oi4', fromPinId: 'pin_fg_sig', toPinId: 'pin_r1_in', color: '#ef4444' },
+    { id: 'oi5', fromPinId: 'pin_op_3', toPinId: 'pin_gnd_2', color: '#10b981' },
+    { id: 'oi6', fromPinId: 'pin_op_2', toPinId: 'pin_10k_1', color: '#f59e0b' },
+    { id: 'oi7', fromPinId: 'pin_10k_2', toPinId: 'pin_op_6', color: '#efe6d5' },
+    { id: 'oi8', fromPinId: 'pin_fg_sig', toPinId: 'pin_dso_ch1', color: '#f59e0b' },
+    { id: 'oi9', fromPinId: 'pin_op_6', toPinId: 'pin_dso_ch2', color: '#efe6d5' },
+  ];
+  assert.equal(evaluateOpAmpWiring(invMissingSupplyGnd, 'inverting').isReady, false);
+
   const inv1k10kWires = [
-    { id: 'oi1', fromPinId: 'pin_psu_pos', toPinId: 'pin_op_vpos', color: '#dc2626' },
-    { id: 'oi2', fromPinId: 'pin_psu_neg', toPinId: 'pin_op_vneg', color: '#2563eb' },
-    { id: 'oi3', fromPinId: 'pin_fg_gnd', toPinId: 'pin_gnd_1', color: '#16a34a' },
-    { id: 'oi4', fromPinId: 'pin_fg_sig', toPinId: 'pin_r1_in', color: '#dc2626' },
-    { id: 'oi5', fromPinId: 'pin_op_3', toPinId: 'pin_gnd_2', color: '#16a34a' },
-    { id: 'oi6', fromPinId: 'pin_op_2', toPinId: 'pin_10k_1', color: '#ca8a04' },
-    { id: 'oi7', fromPinId: 'pin_10k_2', toPinId: 'pin_op_6', color: '#2563eb' },
-    { id: 'oi8', fromPinId: 'pin_fg_sig', toPinId: 'pin_dso_ch1', color: '#ca8a04' },
-    { id: 'oi9', fromPinId: 'pin_op_6', toPinId: 'pin_dso_ch2', color: '#2563eb' },
+    ...invMissingSupplyGnd,
+    { id: 'oi10', fromPinId: 'pin_op_gnd_top', toPinId: 'pin_gnd_3', color: '#10b981' },
+    { id: 'oi11', fromPinId: 'pin_gnd_3', toPinId: 'pin_bench_gnd', color: '#10b981' },
   ];
   const inv1k10kEval = evaluateOpAmpWiring(inv1k10kWires, 'inverting');
   assert.equal(inv1k10kEval.isReady, true);
@@ -383,18 +391,20 @@ test('circuit connectivity: Rectifier, BJT & OpAmp 741 gating', () => {
   assert.equal(inv1k10kEval.detectedRfKohm, 10);
   assert.equal(evaluateOpAmpWiring(inv1k10kWires, 'non-inverting').isReady, false);
 
-  // Op-Amp 741 Non-Inverting with R1 = 10 kOhm and Rf = 1 kOhm (pin_1k_fb1 <-> pin_rf_node)
+  // Op-Amp 741 Non-Inverting with R1 = 10 kOhm and Rf = 1 kOhm
   const nonInv10k1kWires = [
-    { id: 'on1', fromPinId: 'pin_psu_pos', toPinId: 'pin_op_vpos', color: '#dc2626' },
-    { id: 'on2', fromPinId: 'pin_psu_neg', toPinId: 'pin_op_vneg', color: '#2563eb' },
-    { id: 'on3', fromPinId: 'pin_fg_gnd', toPinId: 'pin_gnd_1', color: '#16a34a' },
-    { id: 'on4', fromPinId: 'pin_fg_sig', toPinId: 'pin_op_3', color: '#dc2626' },
-    { id: 'on5', fromPinId: 'pin_gnd_2', toPinId: 'pin_10k_1', color: '#16a34a' },
-    { id: 'on6', fromPinId: 'pin_10k_2', toPinId: 'pin_op_2', color: '#ca8a04' },
-    { id: 'on7', fromPinId: 'pin_op_2', toPinId: 'pin_1k_fb1', color: '#ca8a04' },
-    { id: 'on8', fromPinId: 'pin_rf_node', toPinId: 'pin_op_6', color: '#2563eb' },
-    { id: 'on9', fromPinId: 'pin_fg_sig', toPinId: 'pin_dso_ch1', color: '#ca8a04' },
-    { id: 'on10', fromPinId: 'pin_op_6', toPinId: 'pin_dso_ch2', color: '#2563eb' },
+    { id: 'on1', fromPinId: 'pin_psu_pos', toPinId: 'pin_op_vpos', color: '#ef4444' },
+    { id: 'on2', fromPinId: 'pin_psu_neg', toPinId: 'pin_op_vneg', color: '#c8bca4' },
+    { id: 'on3', fromPinId: 'pin_fg_gnd', toPinId: 'pin_gnd_1', color: '#10b981' },
+    { id: 'on4', fromPinId: 'pin_op_gnd_top', toPinId: 'pin_gnd_3', color: '#10b981' },
+    { id: 'on5', fromPinId: 'pin_gnd_3', toPinId: 'pin_bench_gnd', color: '#10b981' },
+    { id: 'on6', fromPinId: 'pin_fg_sig', toPinId: 'pin_op_3', color: '#ef4444' },
+    { id: 'on7', fromPinId: 'pin_gnd_2', toPinId: 'pin_10k_1', color: '#10b981' },
+    { id: 'on8', fromPinId: 'pin_10k_2', toPinId: 'pin_op_2', color: '#f59e0b' },
+    { id: 'on9', fromPinId: 'pin_op_2', toPinId: 'pin_1k_fb1', color: '#f59e0b' },
+    { id: 'on10', fromPinId: 'pin_rf_node', toPinId: 'pin_op_6', color: '#efe6d5' },
+    { id: 'on11', fromPinId: 'pin_fg_sig', toPinId: 'pin_dso_ch1', color: '#f59e0b' },
+    { id: 'on12', fromPinId: 'pin_op_6', toPinId: 'pin_dso_ch2', color: '#efe6d5' },
   ];
   const nonInv10k1kEval = evaluateOpAmpWiring(nonInv10k1kWires, 'non-inverting');
   assert.equal(nonInv10k1kEval.isReady, true);

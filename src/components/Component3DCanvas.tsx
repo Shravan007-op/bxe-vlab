@@ -1138,16 +1138,16 @@ export const Component3DCanvas: React.FC<Component3DCanvasProps> = ({ componentI
         className="w-full max-w-[520px] h-auto cursor-grab active:cursor-grabbing"
         title="Drag to tilt 3D perspective"
       />
-      <div className="absolute bottom-1.5 left-2 text-[10px] font-mono text-[#335141] dark:text-[#c8bca4] pointer-events-none">
+      <div className="absolute bottom-1.5 left-2 text-[10px] font-mono font-bold text-zinc-600 dark:text-zinc-400 pointer-events-none">
         3D HARDWARE MODEL · DRAG TO TILT
       </div>
       <button
         type="button"
         onClick={() => setTilt({ x: 18, y: -14 })}
-        className="absolute bottom-1.5 right-2 flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-[#fcf9f2] hover:bg-[#e2d4b7] dark:bg-[#1d382a] dark:hover:bg-[#254735] text-[#0f1f17] dark:text-[#efe6d5] border border-[#c8bca4] dark:border-[#2f523f] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+        className="absolute bottom-1.5 right-2 flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-mono font-bold bg-white hover:bg-zinc-100 dark:bg-[#1c1c1f] dark:hover:bg-zinc-800 text-zinc-950 dark:text-zinc-100 border-2 border-zinc-950 dark:border-zinc-500 shadow-[2px_2px_0px_0px_#09090b] dark:shadow-[2px_2px_0px_0px_#3f3f46] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer whitespace-nowrap shrink-0"
         title="Reset 3D camera angle"
       >
-        <RotateCcw className="w-3 h-3 text-[#162b20] dark:text-[#e2d4b7]" />
+        <RotateCcw className="w-3 h-3 text-zinc-900 dark:text-zinc-200" />
         <span>Reset View</span>
       </button>
     </div>

@@ -29,9 +29,9 @@ interface PatchWireCanvasProps {
 const WIRE_PALETTE = [
   '#ef4444', // Red (+V / Signal)
   '#10b981', // Emerald (GND)
-  '#efe6d5', // Sand Beige (Probe / Ch2)
-  '#f59e0b', // Amber Brass (Aux / Ch1)
-  '#c8bca4', // Muted Sand
+  '#f4f4f5', // Gray-White (Probe / Ch2)
+  '#f59e0b', // Amber (Aux / Ch1)
+  '#a1a1aa', // Neutral Gray
 ];
 
 const getSocketRingColor = (type?: PatchPin['type']): string => {
@@ -43,9 +43,9 @@ const getSocketRingColor = (type?: PatchPin['type']): string => {
     case 'input':
       return '#f59e0b';
     case 'output':
-      return '#efe6d5';
+      return '#f4f4f5';
     default:
-      return '#c8bca4';
+      return '#a1a1aa';
   }
 };
 
@@ -188,25 +188,25 @@ export const PatchWireCanvas: React.FC<PatchWireCanvasProps> = ({
     setPointerPercent({ x: xPct, y: yPct });
   };
 
-  const connectedPinIds = new Set<string>();
+  const pinWireCounts = new Map<string, number>();
   wires.forEach((w) => {
-    connectedPinIds.add(w.fromPinId);
-    connectedPinIds.add(w.toPinId);
+    pinWireCounts.set(w.fromPinId, (pinWireCounts.get(w.fromPinId) ?? 0) + 1);
+    pinWireCounts.set(w.toPinId, (pinWireCounts.get(w.toPinId) ?? 0) + 1);
   });
 
   const statusText = connectionStatus?.message ?? connectionStatus?.summary ?? '';
 
   return (
-    <div className="flex flex-col border border-[#c8bca4] dark:border-[#2f523f] bg-[#fcf9f2] dark:bg-[#162b20] rounded-xl overflow-hidden shadow-sm">
+    <div className="flex flex-col border-2 border-zinc-950 dark:border-zinc-200 bg-white dark:bg-[#141416] rounded-xl overflow-hidden shadow-[4px_4px_0px_0px_#09090b] dark:shadow-[4px_4px_0px_0px_#3f3f46]">
       {/* Bench Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#ebe2ce] dark:bg-[#1d382a] border-b border-[#d4c8ae] dark:border-[#2f523f]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-zinc-100 dark:bg-[#1c1c1f] border-b-2 border-zinc-950 dark:border-zinc-700">
         <div className="flex items-center gap-2 min-w-0">
-          <Cable className="w-3.5 h-3.5 text-[#162b20] dark:text-[#e2d4b7] shrink-0" />
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0f1f17] dark:text-[#efe6d5] truncate">
+          <Cable className="w-3.5 h-3.5 text-zinc-950 dark:text-zinc-200 shrink-0" />
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-950 dark:text-zinc-100 truncate">
             {boardTitle}
           </span>
           {boardSubtitle && (
-            <span className="hidden sm:inline text-[11px] font-mono text-[#335141] dark:text-[#c8bca4] truncate">
+            <span className="hidden sm:inline text-[11px] font-mono text-zinc-600 dark:text-zinc-400 truncate">
               // {boardSubtitle}
             </span>
           )}
@@ -215,19 +215,19 @@ export const PatchWireCanvas: React.FC<PatchWireCanvasProps> = ({
         <div className="flex flex-wrap items-center gap-1.5">
           {/* Wire Color Picker */}
           <div
-            className="flex items-center gap-1 bg-[#fcf9f2] dark:bg-[#0f1f17] border border-[#c8bca4] dark:border-[#2f523f] rounded-lg px-2 py-0.5"
+            className="flex items-center gap-1 bg-white dark:bg-[#09090b] border-2 border-zinc-950 dark:border-zinc-600 rounded-lg px-2 py-0.5"
             title="Select Patch Cord Color"
           >
-            <span className="text-[10px] font-mono text-[#335141] dark:text-[#c8bca4] mr-0.5">CORD:</span>
+            <span className="text-[10px] font-mono font-bold text-zinc-700 dark:text-zinc-300 mr-0.5">CORD:</span>
             {WIRE_PALETTE.map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => setWireColor(c)}
-                className={`allow-round w-3.5 h-3.5 border cursor-pointer transition-transform ${
+                className={`allow-round w-3.5 h-3.5 border-2 cursor-pointer transition-transform ${
                   wireColor === c
-                    ? 'border-[#0f1f17] dark:border-[#efe6d5] scale-115'
-                    : 'border-[#8c7d62]/60 dark:border-[#2f523f] opacity-75 hover:opacity-100'
+                    ? 'border-zinc-950 dark:border-zinc-100 scale-115'
+                    : 'border-zinc-500/60 dark:border-zinc-600 opacity-80 hover:opacity-100'
                 }`}
                 style={{ backgroundColor: c }}
                 aria-label={`Wire color ${c}`}
@@ -239,7 +239,7 @@ export const PatchWireCanvas: React.FC<PatchWireCanvasProps> = ({
             <button
               type="button"
               onClick={handleAutoPatch}
-              className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono font-semibold uppercase rounded-lg bg-[#162b20] hover:bg-[#1d382a] dark:bg-[#e2d4b7] dark:hover:bg-[#efe6d5] text-[#efe6d5] dark:text-[#0f1f17] border border-[#2f523f] dark:border-[#e2d4b7] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono font-bold uppercase rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 border-2 border-zinc-950 dark:border-zinc-100 shadow-[2px_2px_0px_0px_#52525b] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer whitespace-nowrap shrink-0"
               title="Automatically connect recommended experiment patch cords"
             >
               <Wand2 className="w-3 h-3" />
@@ -254,7 +254,7 @@ export const PatchWireCanvas: React.FC<PatchWireCanvasProps> = ({
               setSelectedPinId(null);
             }}
             disabled={wires.length === 0}
-            className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono font-semibold uppercase rounded-lg bg-[#fcf9f2] hover:bg-[#e2d4b7] dark:bg-[#162b20] dark:hover:bg-[#254735] disabled:opacity-40 text-[#0f1f17] dark:text-[#efe6d5] border border-[#c8bca4] dark:border-[#2f523f] transition-colors cursor-pointer disabled:cursor-not-allowed whitespace-nowrap shrink-0"
+            className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono font-bold uppercase rounded-lg bg-white hover:bg-zinc-100 dark:bg-[#141416] dark:hover:bg-zinc-800 disabled:opacity-40 text-zinc-950 dark:text-zinc-100 border-2 border-zinc-950 dark:border-zinc-500 shadow-[2px_2px_0px_0px_#09090b] dark:shadow-[2px_2px_0px_0px_#3f3f46] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer disabled:cursor-not-allowed whitespace-nowrap shrink-0"
           >
             <Trash2 className="w-3 h-3" />
             <span>Clear ({wires.length})</span>
@@ -268,7 +268,7 @@ export const PatchWireCanvas: React.FC<PatchWireCanvasProps> = ({
         data-board-frame="true"
         onMouseMove={handleMouseMove}
         onMouseLeave={() => setPointerPercent(null)}
-        className="relative w-full aspect-16/9 min-h-[300px] bg-[#0d1b14] select-none overflow-hidden"
+        className="relative w-full aspect-16/9 min-h-[300px] bg-[#09090b] select-none overflow-hidden"
       >
         {boardReplica ? (
           <div className="absolute inset-0 w-full h-full pointer-events-none">
@@ -286,7 +286,7 @@ export const PatchWireCanvas: React.FC<PatchWireCanvasProps> = ({
             className="absolute inset-0 pointer-events-none"
             style={{
               backgroundImage:
-                'radial-gradient(rgba(226, 212, 183, 0.14) 1px, transparent 1px), linear-gradient(to right, rgba(47, 82, 63, 0.34) 1px, transparent 1px), linear-gradient(to bottom, rgba(47, 82, 63, 0.34) 1px, transparent 1px)',
+                'radial-gradient(rgba(244, 244, 245, 0.14) 1px, transparent 1px), linear-gradient(to right, rgba(63, 63, 70, 0.34) 1px, transparent 1px), linear-gradient(to bottom, rgba(63, 63, 70, 0.34) 1px, transparent 1px)',
               backgroundSize: '20px 20px, 40px 40px, 40px 40px',
             }}
           />
@@ -295,98 +295,15 @@ export const PatchWireCanvas: React.FC<PatchWireCanvasProps> = ({
         {/* Custom Board Graphics Overlay */}
         <div className="absolute inset-0 pointer-events-none z-10">{children}</div>
 
-        {/* Interactive Banana Jack Sockets */}
-        <div className="absolute inset-0 z-20 pointer-events-none">
-          {pins.map((pin) => {
-            const isSelected = selectedPinId === pin.id;
-            const isHovered = hoverPinId === pin.id;
-            const isConnected = connectedPinIds.has(pin.id);
-            const isSnapped = recentSnapPinId === pin.id;
-            const ringColor = getSocketRingColor(pin.type);
-
-            return (
-              <div
-                key={pin.id}
-                style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
-                className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto group"
-              >
-                <button
-                  type="button"
-                  data-pin-id={pin.id}
-                  onClick={() => handlePinClick(pin.id)}
-                  onMouseEnter={() => setHoverPinId(pin.id)}
-                  onMouseLeave={() => setHoverPinId(null)}
-                  className={`allow-round relative flex items-center justify-center w-5 h-5 cursor-pointer transition-transform ${
-                    isSelected
-                      ? 'scale-125'
-                      : isHovered
-                      ? 'scale-120'
-                      : 'hover:scale-110'
-                  }`}
-                  title={`${pin.label}${isConnected ? ' (Wired)' : ' (Click to patch)'}`}
-                  aria-label={`Socket ${pin.label}`}
-                >
-                  {isSnapped && (
-                    <span
-                      className="allow-round animate-wire-snap absolute -inset-1 border-2 rounded-full pointer-events-none"
-                      style={{ borderColor: ringColor }}
-                    />
-                  )}
-                  {/* Subtle, realistic socket ring blending naturally into the hardware photo */}
-                  <span
-                    className={`allow-round w-4 h-4 rounded-full border flex items-center justify-center transition-all ${
-                      isSelected
-                        ? 'ring-2 ring-amber-400 border-amber-300 bg-amber-400/30'
-                        : isHovered
-                        ? 'ring-2 ring-white/70 border-white bg-white/20'
-                        : isConnected
-                        ? 'border-white/60 shadow-md'
-                        : 'border-white/35 bg-black/35 backdrop-blur-[0.5px] hover:border-white/70'
-                    }`}
-                    style={{
-                      borderColor: isSelected
-                        ? '#f59e0b'
-                        : isHovered
-                        ? '#ffffff'
-                        : isConnected
-                        ? ringColor
-                        : undefined,
-                      backgroundColor: isConnected ? `${ringColor}33` : undefined,
-                    }}
-                  >
-                    {/* Dark center bore hole or inserted plug */}
-                    <span
-                      className={`allow-round rounded-full transition-transform ${
-                        isConnected
-                          ? 'w-2 h-2 shadow-sm'
-                          : 'w-1.5 h-1.5 bg-black/90 shadow-inner'
-                      }`}
-                      style={{
-                        backgroundColor: isConnected ? ringColor : undefined,
-                      }}
-                    />
-                  </span>
-                </button>
-
-                {(isHovered || isSelected) && (
-                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 px-2 py-0.5 bg-[#0f1f17]/95 border border-[#2f523f] rounded-md text-[10px] font-mono text-[#efe6d5] whitespace-nowrap pointer-events-none z-40">
-                    {pin.label}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* SVG Layer for Realistic Saggy Catenary Patch Cords */}
+        {/* SVG Layer for Realistic Saggy Catenary Patch Cords (below sockets z-30 so multi-wire stacking clicks reach sockets) */}
         <svg
           viewBox="0 0 1000 562.5"
           preserveAspectRatio="none"
-          className="absolute inset-0 w-full h-full pointer-events-none z-30 overflow-visible"
+          className="absolute inset-0 w-full h-full pointer-events-none z-20 overflow-visible"
         >
           <defs>
             <filter id="wire-shadow" x="-15%" y="-15%" width="130%" height="145%">
-              <feDropShadow dx="0" dy="3.5" stdDeviation="2.5" floodColor="#07110c" floodOpacity="0.65" />
+              <feDropShadow dx="0" dy="3.5" stdDeviation="2.5" floodColor="#09090b" floodOpacity="0.7" />
             </filter>
           </defs>
 
@@ -440,26 +357,28 @@ export const PatchWireCanvas: React.FC<PatchWireCanvasProps> = ({
                 <path
                   d={pathD}
                   fill="none"
-                  stroke="#efe6d5"
+                  stroke="#f4f4f5"
                   strokeWidth="1.1"
                   strokeLinecap="round"
-                  strokeOpacity="0.28"
+                  strokeOpacity="0.3"
                 />
                 <circle
                   cx={pFrom.x * 10}
                   cy={pFrom.y * 5.625}
                   r="4.2"
                   fill={wire.color}
-                  stroke="#0f1f17"
-                  strokeWidth="1.3"
+                  stroke="#09090b"
+                  strokeWidth="1.4"
+                  className="pointer-events-none"
                 />
                 <circle
                   cx={pTo.x * 10}
                   cy={pTo.y * 5.625}
                   r="4.2"
                   fill={wire.color}
-                  stroke="#0f1f17"
-                  strokeWidth="1.3"
+                  stroke="#09090b"
+                  strokeWidth="1.4"
+                  className="pointer-events-none"
                 />
               </g>
             );
@@ -481,34 +400,128 @@ export const PatchWireCanvas: React.FC<PatchWireCanvasProps> = ({
             />
           )}
         </svg>
+
+        {/* Interactive Banana Jack Sockets (z-30 above cords so stacked wires never block socket clicks) */}
+        <div className="absolute inset-0 z-30 pointer-events-none">
+          {pins.map((pin) => {
+            const isSelected = selectedPinId === pin.id;
+            const isHovered = hoverPinId === pin.id;
+            const wireCount = pinWireCounts.get(pin.id) ?? 0;
+            const isConnected = wireCount > 0;
+            const isSnapped = recentSnapPinId === pin.id;
+            const ringColor = getSocketRingColor(pin.type);
+
+            return (
+              <div
+                key={pin.id}
+                style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
+                className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto group"
+              >
+                <button
+                  type="button"
+                  data-pin-id={pin.id}
+                  onClick={() => handlePinClick(pin.id)}
+                  onMouseEnter={() => setHoverPinId(pin.id)}
+                  onMouseLeave={() => setHoverPinId(null)}
+                  className={`allow-round relative flex items-center justify-center w-5 h-5 cursor-pointer transition-transform ${
+                    isSelected
+                      ? 'scale-125'
+                      : isHovered
+                      ? 'scale-120'
+                      : 'hover:scale-110'
+                  }`}
+                  title={`${pin.label}${
+                    isConnected
+                      ? ` (${wireCount} wire${wireCount > 1 ? 's' : ''} — click to stack another)`
+                      : ' (Click to patch)'
+                  }`}
+                  aria-label={`Socket ${pin.label}`}
+                >
+                  {isSnapped && (
+                    <span
+                      className="allow-round animate-wire-snap absolute -inset-1 border-2 rounded-full pointer-events-none"
+                      style={{ borderColor: ringColor }}
+                    />
+                  )}
+                  <span
+                    className={`allow-round w-4 h-4 rounded-full border-2 flex items-center justify-center transition-all ${
+                      isSelected
+                        ? 'ring-2 ring-amber-400 border-amber-300 bg-amber-400/30'
+                        : isHovered
+                        ? 'ring-2 ring-white/80 border-white bg-white/20'
+                        : wireCount > 1
+                        ? 'ring-1 ring-white/75 border-white shadow-md'
+                        : isConnected
+                        ? 'border-white/70 shadow-md'
+                        : 'border-white/40 bg-black/40 backdrop-blur-[0.5px] hover:border-white/80'
+                    }`}
+                    style={{
+                      borderColor: isSelected
+                        ? '#f59e0b'
+                        : isHovered
+                        ? '#ffffff'
+                        : isConnected
+                        ? ringColor
+                        : undefined,
+                      backgroundColor: isConnected ? `${ringColor}38` : undefined,
+                    }}
+                  >
+                    <span
+                      className={`allow-round rounded-full transition-transform ${
+                        isConnected
+                          ? 'w-2 h-2 shadow-sm'
+                          : 'w-1.5 h-1.5 bg-black/90 shadow-inner'
+                      }`}
+                      style={{
+                        backgroundColor: isConnected ? ringColor : undefined,
+                      }}
+                    />
+                  </span>
+                  {wireCount > 1 && (
+                    <span className="allow-round absolute -top-1 -right-1 min-w-[13px] h-[13px] px-0.5 bg-zinc-950 text-zinc-100 border border-zinc-200 text-[8px] font-mono font-bold leading-none flex items-center justify-center pointer-events-none">
+                      {wireCount}
+                    </span>
+                  )}
+                </button>
+
+                {(isHovered || isSelected) && (
+                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 px-2 py-0.5 bg-zinc-950/95 border-2 border-zinc-200 rounded-md text-[10px] font-mono font-bold text-zinc-100 whitespace-nowrap pointer-events-none z-40">
+                    {pin.label}
+                    {wireCount > 0 ? ` (${wireCount})` : ''}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       {/* Bottom Patch Telemetry Bar */}
-      <div className="px-3 py-1.5 bg-[#ebe2ce] dark:bg-[#1d382a] border-t border-[#d4c8ae] dark:border-[#2f523f] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-        <div className="flex items-center gap-2 text-[#335141] dark:text-[#c8bca4]">
+      <div className="px-3 py-1.5 bg-zinc-100 dark:bg-[#1c1c1f] border-t-2 border-zinc-950 dark:border-zinc-700 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+        <div className="flex items-center gap-2 text-zinc-700 dark:text-zinc-300">
           {selectedPinId ? (
-            <span className="text-[#0f1f17] dark:text-[#efe6d5] font-semibold">
+            <span className="text-zinc-950 dark:text-zinc-100 font-bold">
               PATCHING FROM [{pinMap.get(selectedPinId)?.label}] — SELECT TARGET SOCKET
             </span>
           ) : (
-            <span>Click socket pairs to patch; click cord to unplug.</span>
+            <span>Click socket pairs to patch (stack multiple cords per socket); click cord span to unplug.</span>
           )}
         </div>
 
         <div className="flex items-center gap-3">
           {connectionStatus && statusText && (
             <span
-              className={`px-2 py-0.5 rounded-md border font-semibold ${
+              className={`px-2 py-0.5 rounded-md border-2 font-bold ${
                 connectionStatus.isReady
-                  ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-600/40'
-                  : 'bg-amber-500/15 text-amber-800 dark:text-[#f59e0b] border-amber-500/40'
+                  ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-600'
+                  : 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500'
               }`}
             >
               {statusText}
             </span>
           )}
-          <span className="text-[#335141] dark:text-[#c8bca4] tabular-nums">
-            WIRES: <strong className="text-[#0f1f17] dark:text-[#efe6d5]">{wires.length}</strong>
+          <span className="text-zinc-700 dark:text-zinc-300 tabular-nums">
+            WIRES: <strong className="text-zinc-950 dark:text-zinc-100">{wires.length}</strong>
           </span>
         </div>
       </div>

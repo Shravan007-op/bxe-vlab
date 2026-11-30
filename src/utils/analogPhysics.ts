@@ -159,10 +159,10 @@ export function calculateBridgeRectifier(
  * - Clipping at Vcc (Cutoff) and Vce(sat) ~ 0.2V (Saturation)
  */
 export function calculateBjtCeAmplifier(
-  inputMvPeak: number = 50, // 50 mV peak = 100 mVpp
+  inputMvPeak: number = 15, // 15 mV peak = 30 mVpp
   rcKohm: number = 4.7, // Collector resistor
-  reOhm: number = 470, // Emitter resistor
-  bypassCapEnabled: boolean = true, // Ce bypasses Re for higher AC gain
+  reOhm: number = 220, // Emitter resistor (calibrated for Av = 150.0 at 12V Vcc)
+  bypassCapEnabled: boolean = true, // Ce bypasses Re for high AC gain
   vccV: number = 12,
   numPoints: number = 100,
   rlKohm: number = 10 // RC-coupled load resistor RL = 10 kOhm

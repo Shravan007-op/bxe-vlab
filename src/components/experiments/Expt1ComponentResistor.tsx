@@ -754,30 +754,30 @@ export const Expt1ComponentResistor: React.FC = () => {
   const calculatedNominal = calculateResistance(resistorCode);
 
   return (
-    <div className="space-y-3 text-[#0f1f17] dark:text-[#efe6d5]">
+    <div className="space-y-3 text-zinc-950 dark:text-zinc-100">
       {/* Experiment Sub-Header & Navigation Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#fcf9f2] dark:bg-[#162b20] px-3.5 py-2.5 border border-[#c8bca4] dark:border-[#2f523f] rounded-xl text-xs shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#141416] px-4 py-3 border-2 border-zinc-950 dark:border-zinc-500 rounded-xl text-xs shadow-[4px_4px_0px_0px_#09090b] dark:shadow-[4px_4px_0px_0px_#3f3f46]">
         <div className="min-w-0">
-          <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#0f1f17] dark:text-[#efe6d5] flex flex-wrap items-center gap-2">
+          <h2 className="text-xs font-mono font-extrabold uppercase tracking-wider text-zinc-950 dark:text-zinc-100 flex flex-wrap items-center gap-2">
             <span>Component Identification &amp; 4-Band Resistor Color Code</span>
-            <span className="text-[10px] font-mono bg-[#ebe2ce] dark:bg-[#1d382a] text-[#0f1f17] dark:text-[#e2d4b7] px-2 py-0.5 rounded-md border border-[#c8bca4] dark:border-[#2f523f] font-bold">
+            <span className="text-[10px] font-mono bg-zinc-200 dark:bg-zinc-800 text-zinc-950 dark:text-zinc-200 px-2 py-0.5 rounded-md border border-zinc-950 dark:border-zinc-500 font-bold">
               EXP-01
             </span>
           </h2>
-          <p className="text-[11px] font-mono text-[#335141] dark:text-[#c8bca4] mt-0.5">
+          <p className="text-[11px] font-mono text-zinc-600 dark:text-zinc-400 mt-0.5">
             Passive &amp; active components, IC packages, and 4-band axial resistor color decoding
           </p>
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center gap-1 bg-[#f5efe2] dark:bg-[#0f1f17] p-1 rounded-lg border border-[#c8bca4] dark:border-[#2f523f]">
+        <div className="flex items-center gap-1 bg-zinc-100 dark:bg-[#09090b] p-1 rounded-lg border-2 border-zinc-950 dark:border-zinc-600">
           <button
             type="button"
             onClick={() => setActiveTab('resistor_3d')}
-            className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'resistor_3d'
-                ? 'bg-[#162b20] text-[#efe6d5] dark:bg-[#e2d4b7] dark:text-[#0f1f17]'
-                : 'text-[#335141] dark:text-[#c8bca4] hover:text-[#0f1f17] dark:hover:text-[#efe6d5]'
+                ? 'bg-zinc-950 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 shadow-[2px_2px_0px_0px_#52525b]'
+                : 'text-zinc-700 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100'
             }`}
           >
             3D 4-Band Resistor
@@ -785,10 +785,10 @@ export const Expt1ComponentResistor: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('visual_id')}
-            className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'visual_id'
-                ? 'bg-[#162b20] text-[#efe6d5] dark:bg-[#e2d4b7] dark:text-[#0f1f17]'
-                : 'text-[#335141] dark:text-[#c8bca4] hover:text-[#0f1f17] dark:hover:text-[#efe6d5]'
+                ? 'bg-zinc-950 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 shadow-[2px_2px_0px_0px_#52525b]'
+                : 'text-zinc-700 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100'
             }`}
           >
             Component Visual ID
@@ -801,25 +801,25 @@ export const Expt1ComponentResistor: React.FC = () => {
         <div key="tab-resistor-3d" className="animate-bench-enter grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs">
           {/* Left 2 Columns: Resistor Workbench & Canvas */}
           <div className="lg:col-span-2 space-y-3">
-            <div className="bg-[#fcf9f2] dark:bg-[#162b20] border border-[#c8bca4] dark:border-[#2f523f] rounded-xl p-3.5 space-y-3 shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4c8ae] dark:border-[#2f523f] pb-2">
-                <span className="text-xs font-mono font-bold text-[#0f1f17] dark:text-[#efe6d5] uppercase tracking-wider flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5 text-[#b45309] dark:text-[#f59e0b]" />
+            <div className="bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-500 rounded-xl p-3.5 space-y-3 shadow-[4px_4px_0px_0px_#09090b] dark:shadow-[4px_4px_0px_0px_#3f3f46]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-zinc-200 dark:border-zinc-800 pb-2">
+                <span className="text-xs font-mono font-extrabold text-zinc-950 dark:text-zinc-100 uppercase tracking-wider flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                   <span>3D Axial Resistor Canvas</span>
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => setShowColorTable(!showColorTable)}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#f5efe2] hover:bg-[#e2d4b7] dark:bg-[#1d382a] dark:hover:bg-[#254735] text-[#0f1f17] dark:text-[#efe6d5] text-[11px] font-mono font-bold border border-[#c8bca4] dark:border-[#2f523f] transition-colors uppercase cursor-pointer whitespace-nowrap shrink-0"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-zinc-100 hover:bg-zinc-200 dark:bg-[#1c1c1f] dark:hover:bg-zinc-800 text-zinc-950 dark:text-zinc-100 text-[11px] font-mono font-bold border-2 border-zinc-950 dark:border-zinc-500 shadow-[2px_2px_0px_0px_#09090b] dark:shadow-[2px_2px_0px_0px_#3f3f46] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all uppercase cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    <BookOpen className="w-3 h-3 text-[#335141] dark:text-[#e2d4b7]" />
+                    <BookOpen className="w-3 h-3 text-zinc-700 dark:text-zinc-300" />
                     <span>{showColorTable ? 'Hide Table' : 'Color Table'}</span>
                   </button>
                   <button
                     type="button"
                     onClick={handleRandomize}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#162b20] hover:bg-[#1d382a] dark:bg-[#e2d4b7] dark:hover:bg-[#efe6d5] text-[#efe6d5] dark:text-[#0f1f17] text-[11px] font-mono font-bold border border-[#2f523f] dark:border-[#e2d4b7] transition-colors uppercase cursor-pointer whitespace-nowrap shrink-0"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-zinc-50 dark:text-zinc-950 text-[11px] font-mono font-bold border-2 border-zinc-950 dark:border-zinc-100 shadow-[2px_2px_0px_0px_#52525b] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all uppercase cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Shuffle className="w-3 h-3" />
                     <span>Randomize</span>
@@ -828,7 +828,7 @@ export const Expt1ComponentResistor: React.FC = () => {
               </div>
 
               {/* 3D Resistor Canvas Viewport */}
-              <div className="w-full bg-[#f5efe2] dark:bg-[#0f1f17] border border-[#c8bca4] dark:border-[#2f523f] rounded-lg p-3 flex flex-col items-center justify-center relative">
+              <div className="w-full bg-zinc-100 dark:bg-[#09090b] border-2 border-zinc-950 dark:border-zinc-700 rounded-lg p-3 flex flex-col items-center justify-center relative">
                 <canvas
                   ref={canvasRef}
                   width={480}
@@ -837,49 +837,49 @@ export const Expt1ComponentResistor: React.FC = () => {
                 />
 
                 {/* Color Band Indicator Labels */}
-                <div className="w-full max-w-[480px] grid grid-cols-2 sm:grid-cols-4 gap-1.5 mt-2 pt-2 border-t border-[#d4c8ae] dark:border-[#2f523f] text-[11px] text-center font-mono font-bold">
-                  <div className="p-1.5 rounded-lg bg-[#fcf9f2] dark:bg-[#162b20] border border-[#c8bca4] dark:border-[#2f523f]">
-                    <span className="text-[#335141] dark:text-[#c8bca4] block text-[9px] uppercase">Band 1 (D1)</span>
-                    <span className="text-[#0f1f17] dark:text-[#efe6d5]">{resistorCode.band1.name}</span>
+                <div className="w-full max-w-[480px] grid grid-cols-2 sm:grid-cols-4 gap-1.5 mt-2 pt-2 border-t-2 border-zinc-300 dark:border-zinc-800 text-[11px] text-center font-mono font-bold">
+                  <div className="p-1.5 rounded-lg bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-700">
+                    <span className="text-zinc-500 dark:text-zinc-400 block text-[9px] uppercase">Band 1 (D1)</span>
+                    <span className="text-zinc-950 dark:text-zinc-100">{resistorCode.band1.name}</span>
                   </div>
-                  <div className="p-1.5 rounded-lg bg-[#fcf9f2] dark:bg-[#162b20] border border-[#c8bca4] dark:border-[#2f523f]">
-                    <span className="text-[#335141] dark:text-[#c8bca4] block text-[9px] uppercase">Band 2 (D2)</span>
-                    <span className="text-[#0f1f17] dark:text-[#efe6d5]">{resistorCode.band2.name}</span>
+                  <div className="p-1.5 rounded-lg bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-700">
+                    <span className="text-zinc-500 dark:text-zinc-400 block text-[9px] uppercase">Band 2 (D2)</span>
+                    <span className="text-zinc-950 dark:text-zinc-100">{resistorCode.band2.name}</span>
                   </div>
-                  <div className="p-1.5 rounded-lg bg-[#fcf9f2] dark:bg-[#162b20] border border-[#c8bca4] dark:border-[#2f523f]">
-                    <span className="text-[#335141] dark:text-[#c8bca4] block text-[9px] uppercase">Band 3 (Mult)</span>
-                    <span className="text-[#0f1f17] dark:text-[#efe6d5]">{resistorCode.band3.name}</span>
+                  <div className="p-1.5 rounded-lg bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-700">
+                    <span className="text-zinc-500 dark:text-zinc-400 block text-[9px] uppercase">Band 3 (Mult)</span>
+                    <span className="text-zinc-950 dark:text-zinc-100">{resistorCode.band3.name}</span>
                   </div>
-                  <div className="p-1.5 rounded-lg bg-[#fcf9f2] dark:bg-[#162b20] border border-[#c8bca4] dark:border-[#2f523f]">
-                    <span className="text-[#335141] dark:text-[#c8bca4] block text-[9px] uppercase">Band 4 (Tol)</span>
-                    <span className="text-[#0f1f17] dark:text-[#efe6d5]">±{resistorCode.band4.tolerance}%</span>
+                  <div className="p-1.5 rounded-lg bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-700">
+                    <span className="text-zinc-500 dark:text-zinc-400 block text-[9px] uppercase">Band 4 (Tol)</span>
+                    <span className="text-zinc-950 dark:text-zinc-100">±{resistorCode.band4.tolerance}%</span>
                   </div>
                 </div>
               </div>
 
               {/* Collapsible Color Reference Table */}
               {showColorTable && (
-                <div className="animate-drawer-reveal p-3 rounded-lg bg-[#f5efe2] dark:bg-[#0f1f17] border border-[#c8bca4] dark:border-[#2f523f] text-xs font-mono">
-                  <div className="font-bold text-[#0f1f17] dark:text-[#efe6d5] uppercase mb-2">
+                <div className="animate-drawer-reveal p-3 rounded-lg bg-zinc-100 dark:bg-[#09090b] border-2 border-zinc-950 dark:border-zinc-700 text-xs font-mono">
+                  <div className="font-extrabold text-zinc-950 dark:text-zinc-100 uppercase mb-2">
                     EIA 4-Band Resistor Color Code Reference:
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-1.5 text-[11px]">
                     {DIGIT_BANDS.map((b) => (
-                      <div key={b.name} className="flex items-center gap-1.5 p-1.5 rounded-md bg-[#fcf9f2] dark:bg-[#1d382a] border border-[#d4c8ae] dark:border-[#2f523f]">
-                        <span className="w-3.5 h-3.5 rounded-xs border border-[#8c7d62] dark:border-white/20 shrink-0" style={{ backgroundColor: b.hex }} />
-                        <span className="text-[#0f1f17] dark:text-[#efe6d5] font-semibold">{b.name}:</span>
-                        <span className="font-mono font-bold ml-auto text-[#0f1f17] dark:text-[#e2d4b7]">{b.digit}</span>
+                      <div key={b.name} className="flex items-center gap-1.5 p-1.5 rounded-md bg-white dark:bg-[#1c1c1f] border border-zinc-950 dark:border-zinc-700">
+                        <span className="w-3.5 h-3.5 rounded-xs border border-zinc-950 dark:border-white/30 shrink-0" style={{ backgroundColor: b.hex }} />
+                        <span className="text-zinc-950 dark:text-zinc-100 font-semibold">{b.name}:</span>
+                        <span className="font-mono font-bold ml-auto text-zinc-950 dark:text-zinc-200">{b.digit}</span>
                       </div>
                     ))}
-                    <div className="flex items-center gap-1.5 p-1.5 rounded-md bg-[#fcf9f2] dark:bg-[#1d382a] border border-[#d4c8ae] dark:border-[#2f523f]">
-                      <span className="w-3.5 h-3.5 rounded-xs border border-[#8c7d62] dark:border-white/20 shrink-0 bg-[#d97706]" />
-                      <span className="text-[#0f1f17] dark:text-[#efe6d5] font-semibold">Gold:</span>
-                      <span className="font-mono font-bold ml-auto text-[#0f1f17] dark:text-[#e2d4b7]">×0.1, ±5%</span>
+                    <div className="flex items-center gap-1.5 p-1.5 rounded-md bg-white dark:bg-[#1c1c1f] border border-zinc-950 dark:border-zinc-700">
+                      <span className="w-3.5 h-3.5 rounded-xs border border-zinc-950 dark:border-white/30 shrink-0 bg-[#d97706]" />
+                      <span className="text-zinc-950 dark:text-zinc-100 font-semibold">Gold:</span>
+                      <span className="font-mono font-bold ml-auto text-zinc-950 dark:text-zinc-200">×0.1, ±5%</span>
                     </div>
-                    <div className="flex items-center gap-1.5 p-1.5 rounded-md bg-[#fcf9f2] dark:bg-[#1d382a] border border-[#d4c8ae] dark:border-[#2f523f]">
-                      <span className="w-3.5 h-3.5 rounded-xs border border-[#8c7d62] dark:border-white/20 shrink-0 bg-[#a1a1aa]" />
-                      <span className="text-[#0f1f17] dark:text-[#efe6d5] font-semibold">Silver:</span>
-                      <span className="font-mono font-bold ml-auto text-[#0f1f17] dark:text-[#e2d4b7]">×0.01, ±10%</span>
+                    <div className="flex items-center gap-1.5 p-1.5 rounded-md bg-white dark:bg-[#1c1c1f] border border-zinc-950 dark:border-zinc-700">
+                      <span className="w-3.5 h-3.5 rounded-xs border border-zinc-950 dark:border-white/30 shrink-0 bg-[#a1a1aa]" />
+                      <span className="text-zinc-950 dark:text-zinc-100 font-semibold">Silver:</span>
+                      <span className="font-mono font-bold ml-auto text-zinc-950 dark:text-zinc-200">×0.01, ±10%</span>
                     </div>
                   </div>
                 </div>
@@ -889,14 +889,14 @@ export const Expt1ComponentResistor: React.FC = () => {
 
           {/* Right Column: Student Verification Form */}
           <div className="space-y-3">
-            <div className="bg-[#fcf9f2] dark:bg-[#162b20] border border-[#c8bca4] dark:border-[#2f523f] rounded-xl p-3.5 space-y-3 shadow-sm">
-              <span className="font-mono font-bold text-[#0f1f17] dark:text-[#efe6d5] uppercase tracking-wider block border-b border-[#d4c8ae] dark:border-[#2f523f] pb-2">
+            <div className="bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-500 rounded-xl p-3.5 space-y-3 shadow-[4px_4px_0px_0px_#09090b] dark:shadow-[4px_4px_0px_0px_#3f3f46]">
+              <span className="font-mono font-extrabold text-zinc-950 dark:text-zinc-100 uppercase tracking-wider block border-b-2 border-zinc-200 dark:border-zinc-800 pb-2">
                 Resistance Value Input
               </span>
 
               <form onSubmit={handleVerifyResistor} className="space-y-2.5 font-mono">
                 <div>
-                  <label htmlFor="res-nominal-input" className="text-[10px] font-bold text-[#335141] dark:text-[#c8bca4] block mb-1 uppercase">
+                  <label htmlFor="res-nominal-input" className="text-[10px] font-bold text-zinc-600 dark:text-zinc-400 block mb-1 uppercase">
                     Nominal Resistance:
                   </label>
                   <div className="flex gap-1.5">
@@ -907,14 +907,14 @@ export const Expt1ComponentResistor: React.FC = () => {
                       placeholder="e.g. 4.7"
                       value={studentValueInput}
                       onChange={(e) => setStudentValueInput(e.target.value)}
-                      className="flex-1 bg-[#f5efe2] dark:bg-[#0f1f17] border border-[#c8bca4] dark:border-[#2f523f] rounded-lg px-2.5 py-1.5 text-[#0f1f17] dark:text-[#efe6d5] text-xs focus:outline-none focus:border-[#b45309] dark:focus:border-[#e2d4b7]"
+                      className="flex-1 bg-zinc-100 dark:bg-[#09090b] border-2 border-zinc-950 dark:border-zinc-600 rounded-lg px-2.5 py-1.5 text-zinc-950 dark:text-zinc-100 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-zinc-950 dark:focus:ring-zinc-300"
                       required
                     />
                     <select
                       aria-label="Resistance Unit"
                       value={studentUnit}
                       onChange={(e) => setStudentUnit(e.target.value as any)}
-                      className="bg-[#f5efe2] dark:bg-[#0f1f17] border border-[#c8bca4] dark:border-[#2f523f] rounded-lg px-2 py-1.5 text-[#0f1f17] dark:text-[#efe6d5] text-xs font-bold focus:outline-none focus:border-[#b45309] dark:focus:border-[#e2d4b7]"
+                      className="bg-zinc-100 dark:bg-[#09090b] border-2 border-zinc-950 dark:border-zinc-600 rounded-lg px-2 py-1.5 text-zinc-950 dark:text-zinc-100 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-zinc-950 dark:focus:ring-zinc-300"
                     >
                       <option value="Ω">Ω</option>
                       <option value="kΩ">kΩ</option>
@@ -924,14 +924,14 @@ export const Expt1ComponentResistor: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="res-tol-select" className="text-[10px] font-bold text-[#335141] dark:text-[#c8bca4] block mb-1 uppercase">
+                  <label htmlFor="res-tol-select" className="text-[10px] font-bold text-zinc-600 dark:text-zinc-400 block mb-1 uppercase">
                     Tolerance (Band 4):
                   </label>
                   <select
                     id="res-tol-select"
                     value={studentToleranceInput}
                     onChange={(e) => setStudentToleranceInput(parseInt(e.target.value))}
-                    className="w-full bg-[#f5efe2] dark:bg-[#0f1f17] border border-[#c8bca4] dark:border-[#2f523f] rounded-lg px-2.5 py-1.5 text-[#0f1f17] dark:text-[#efe6d5] text-xs font-bold focus:outline-none focus:border-[#b45309] dark:focus:border-[#e2d4b7]"
+                    className="w-full bg-zinc-100 dark:bg-[#09090b] border-2 border-zinc-950 dark:border-zinc-600 rounded-lg px-2.5 py-1.5 text-zinc-950 dark:text-zinc-100 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-zinc-950 dark:focus:ring-zinc-300"
                   >
                     <option value={1}>±1% (Brown)</option>
                     <option value={2}>±2% (Red)</option>
@@ -942,7 +942,7 @@ export const Expt1ComponentResistor: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full py-2 rounded-lg bg-[#162b20] hover:bg-[#1d382a] dark:bg-[#e2d4b7] dark:hover:bg-[#efe6d5] text-[#efe6d5] dark:text-[#0f1f17] font-bold uppercase tracking-wider text-xs border border-[#2f523f] dark:border-[#e2d4b7] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-zinc-50 dark:text-zinc-950 font-extrabold uppercase tracking-wider text-xs border-2 border-zinc-950 dark:border-zinc-100 shadow-[3px_3px_0px_0px_#52525b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Verify Resistance</span>
@@ -951,10 +951,10 @@ export const Expt1ComponentResistor: React.FC = () => {
 
               {resistorVerification && (
                 <div
-                  className={`animate-drawer-reveal p-2.5 rounded-lg border text-xs font-mono flex items-start gap-2 ${
+                  className={`animate-drawer-reveal p-2.5 rounded-lg border-2 text-xs font-mono flex items-start gap-2 ${
                     resistorVerification.correct
-                      ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-800 dark:text-emerald-300'
-                      : 'bg-rose-500/15 border-rose-500/40 text-rose-800 dark:text-rose-300'
+                      ? 'bg-emerald-500/15 border-emerald-600 text-emerald-900 dark:text-emerald-300'
+                      : 'bg-rose-500/15 border-rose-600 text-rose-900 dark:text-rose-300'
                   }`}
                 >
                   {resistorVerification.correct ? (
@@ -971,8 +971,8 @@ export const Expt1ComponentResistor: React.FC = () => {
                 </div>
               )}
 
-              <div className="p-2.5 rounded-lg bg-[#f5efe2] dark:bg-[#0f1f17] border border-[#c8bca4] dark:border-[#2f523f] text-[10px] font-mono text-[#335141] dark:text-[#c8bca4] space-y-1">
-                <span className="font-bold text-[#0f1f17] dark:text-[#efe6d5] uppercase block">Decode Rule:</span>
+              <div className="p-2.5 rounded-lg bg-zinc-100 dark:bg-[#09090b] border-2 border-zinc-950 dark:border-zinc-700 text-[10px] font-mono text-zinc-600 dark:text-zinc-400 space-y-1">
+                <span className="font-extrabold text-zinc-950 dark:text-zinc-100 uppercase block">Decode Rule:</span>
                 <div>1. Read Digit 1 &amp; Digit 2 (Bands 1–2).</div>
                 <div>2. Multiply by Band 3 factor.</div>
                 <div>3. Read tolerance from Band 4.</div>
@@ -985,8 +985,8 @@ export const Expt1ComponentResistor: React.FC = () => {
       {/* TAB 2: VISUAL COMPONENT IDENTIFICATION */}
       {activeTab === 'visual_id' && (
         <div key="tab-visual-id" className="animate-bench-enter space-y-3 text-xs">
-          <div className="flex flex-wrap items-center gap-1.5 bg-[#fcf9f2] dark:bg-[#162b20] px-3 py-2 border border-[#c8bca4] dark:border-[#2f523f] rounded-xl shadow-sm">
-            <span className="text-[10px] font-mono text-[#335141] dark:text-[#c8bca4] mr-1 font-bold uppercase">CATEGORY:</span>
+          <div className="flex flex-wrap items-center gap-1.5 bg-white dark:bg-[#141416] px-3 py-2 border-2 border-zinc-950 dark:border-zinc-500 rounded-xl shadow-[4px_4px_0px_0px_#09090b] dark:shadow-[4px_4px_0px_0px_#3f3f46]">
+            <span className="text-[10px] font-mono text-zinc-600 dark:text-zinc-400 mr-1 font-extrabold uppercase">CATEGORY:</span>
             {['All', 'Resistors', 'Capacitors', 'Inductors', 'Switches & Relays', 'Semiconductors', 'IC Packages'].map(
               (cat) => (
                 <button
@@ -998,10 +998,10 @@ export const Expt1ComponentResistor: React.FC = () => {
                     setQuizAnswerSelected(null);
                     setQuizFeedback(null);
                   }}
-                  className={`px-2.5 py-1 rounded-lg font-mono font-bold uppercase tracking-wider text-[11px] transition-colors cursor-pointer border whitespace-nowrap shrink-0 ${
+                  className={`px-2.5 py-1 rounded-md font-mono font-bold uppercase tracking-wider text-[11px] transition-all cursor-pointer border-2 whitespace-nowrap shrink-0 ${
                     selectedCategory === cat
-                      ? 'bg-[#162b20] text-[#efe6d5] dark:bg-[#e2d4b7] dark:text-[#0f1f17] border-[#2f523f] dark:border-[#e2d4b7]'
-                      : 'bg-[#f5efe2] dark:bg-[#1d382a] text-[#0f1f17] dark:text-[#c8bca4] border-[#c8bca4] dark:border-[#2f523f] hover:bg-[#e2d4b7] dark:hover:bg-[#254735]'
+                      ? 'bg-zinc-950 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 border-zinc-950 dark:border-zinc-100 shadow-[2px_2px_0px_0px_#52525b]'
+                      : 'bg-zinc-100 dark:bg-[#1c1c1f] text-zinc-950 dark:text-zinc-300 border-zinc-950 dark:border-zinc-600 hover:bg-zinc-200 dark:hover:bg-zinc-800'
                   }`}
                 >
                   {cat}
@@ -1011,21 +1011,21 @@ export const Expt1ComponentResistor: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-            <div className="lg:col-span-2 bg-[#fcf9f2] dark:bg-[#162b20] border border-[#c8bca4] dark:border-[#2f523f] rounded-xl p-3.5 space-y-3 shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4c8ae] dark:border-[#2f523f] pb-2">
-                <span className="font-mono font-bold text-[#0f1f17] dark:text-[#efe6d5] uppercase tracking-wider flex items-center gap-1.5">
-                  <Box className="w-3.5 h-3.5 text-[#162b20] dark:text-[#e2d4b7]" />
+            <div className="lg:col-span-2 bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-500 rounded-xl p-3.5 space-y-3 shadow-[4px_4px_0px_0px_#09090b] dark:shadow-[4px_4px_0px_0px_#3f3f46]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-zinc-200 dark:border-zinc-800 pb-2">
+                <span className="font-mono font-extrabold text-zinc-950 dark:text-zinc-100 uppercase tracking-wider flex items-center gap-1.5">
+                  <Box className="w-3.5 h-3.5 text-zinc-800 dark:text-zinc-200" />
                   <span>{visualMode === '3d' ? '3D Component Hardware Model' : 'Schematic Identification'}</span>
                 </span>
                 <div className="flex items-center gap-2.5">
-                  <div className="flex items-center p-0.5 rounded-lg bg-[#f5efe2] dark:bg-[#0f1f17] border border-[#c8bca4] dark:border-[#2f523f]">
+                  <div className="flex items-center p-0.5 rounded-lg bg-zinc-100 dark:bg-[#09090b] border-2 border-zinc-950 dark:border-zinc-600">
                     <button
                       type="button"
                       onClick={() => setVisualMode('3d')}
                       className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                         visualMode === '3d'
-                          ? 'bg-[#162b20] text-[#efe6d5] dark:bg-[#e2d4b7] dark:text-[#0f1f17]'
-                          : 'text-[#335141] dark:text-[#c8bca4] hover:text-[#0f1f17] dark:hover:text-[#efe6d5]'
+                          ? 'bg-zinc-950 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950'
+                          : 'text-zinc-700 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100'
                       }`}
                     >
                       3D Model
@@ -1035,20 +1035,20 @@ export const Expt1ComponentResistor: React.FC = () => {
                       onClick={() => setVisualMode('schematic')}
                       className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                         visualMode === 'schematic'
-                          ? 'bg-[#162b20] text-[#efe6d5] dark:bg-[#e2d4b7] dark:text-[#0f1f17]'
-                          : 'text-[#335141] dark:text-[#c8bca4] hover:text-[#0f1f17] dark:hover:text-[#efe6d5]'
+                          ? 'bg-zinc-950 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950'
+                          : 'text-zinc-700 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100'
                       }`}
                     >
                       Schematic
                     </button>
                   </div>
-                  <span className="text-[10px] text-[#335141] dark:text-[#c8bca4] font-bold font-mono tabular-nums">
+                  <span className="text-[10px] text-zinc-600 dark:text-zinc-400 font-bold font-mono tabular-nums">
                     {quizIndex + 1} / {filteredComponents.length}
                   </span>
                 </div>
               </div>
 
-              <div className="w-full aspect-16/9 max-h-[260px] bg-[#f5efe2] dark:bg-[#0f1f17] border border-[#c8bca4] dark:border-[#2f523f] rounded-lg p-3 flex items-center justify-center relative">
+              <div className="w-full aspect-16/9 max-h-[260px] bg-zinc-100 dark:bg-[#09090b] border-2 border-zinc-950 dark:border-zinc-700 rounded-lg p-3 flex items-center justify-center relative">
                 {visualMode === '3d' ? (
                   <Component3DCanvas componentId={currentQuizItem.id} />
                 ) : (
@@ -1059,7 +1059,7 @@ export const Expt1ComponentResistor: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-[10px] font-mono text-[#335141] dark:text-[#c8bca4] block font-bold uppercase">
+                <span className="text-[10px] font-mono text-zinc-600 dark:text-zinc-400 block font-extrabold uppercase">
                   Identify Component:
                 </span>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
@@ -1068,14 +1068,14 @@ export const Expt1ComponentResistor: React.FC = () => {
                     const isCorrect = opt === currentQuizItem.name;
 
                     let btnStyle =
-                      'bg-[#f5efe2] dark:bg-[#1d382a] hover:bg-[#e2d4b7] dark:hover:bg-[#254735] text-[#0f1f17] dark:text-[#efe6d5] border-[#c8bca4] dark:border-[#2f523f]';
+                      'bg-zinc-100 dark:bg-[#1c1c1f] hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-950 dark:text-zinc-100 border-zinc-950 dark:border-zinc-600 shadow-[2px_2px_0px_0px_#09090b] dark:shadow-[2px_2px_0px_0px_#3f3f46]';
                     if (quizAnswerSelected) {
                       if (isCorrect) {
-                        btnStyle = 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500 font-bold';
+                        btnStyle = 'bg-emerald-500/15 text-emerald-900 dark:text-emerald-300 border-emerald-600 font-bold';
                       } else if (isSelected) {
-                        btnStyle = 'bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-500';
+                        btnStyle = 'bg-rose-500/15 text-rose-900 dark:text-rose-300 border-rose-600';
                       } else {
-                        btnStyle = 'bg-[#f5efe2] dark:bg-[#0f1f17] text-[#5c7263] dark:text-[#c8bca4]/60 border-[#d4c8ae] dark:border-[#2f523f] opacity-60';
+                        btnStyle = 'bg-zinc-100 dark:bg-[#09090b] text-zinc-400 dark:text-zinc-600 border-zinc-300 dark:border-zinc-800 opacity-60';
                       }
                     }
 
@@ -1085,7 +1085,7 @@ export const Expt1ComponentResistor: React.FC = () => {
                         type="button"
                         onClick={() => !quizAnswerSelected && handleQuizAnswer(opt)}
                         disabled={!!quizAnswerSelected}
-                        className={`p-2 rounded-lg text-left border transition-colors flex items-center justify-between text-xs font-mono cursor-pointer ${btnStyle}`}
+                        className={`p-2 rounded-lg text-left border-2 transition-all flex items-center justify-between text-xs font-mono cursor-pointer ${btnStyle}`}
                       >
                         <span className="font-semibold">{opt}</span>
                         {quizAnswerSelected && isCorrect && (
@@ -1101,12 +1101,12 @@ export const Expt1ComponentResistor: React.FC = () => {
               </div>
 
               {quizFeedback && (
-                <div className="animate-drawer-reveal flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[#f5efe2] dark:bg-[#0f1f17] border border-[#c8bca4] dark:border-[#2f523f]">
-                  <span className="text-[#0f1f17] dark:text-[#efe6d5] font-mono font-bold">{quizFeedback}</span>
+                <div className="animate-drawer-reveal flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-zinc-100 dark:bg-[#09090b] border-2 border-zinc-950 dark:border-zinc-600">
+                  <span className="text-zinc-950 dark:text-zinc-100 font-mono font-bold">{quizFeedback}</span>
                   <button
                     type="button"
                     onClick={handleNextQuiz}
-                    className="flex items-center gap-1 px-3 py-1 rounded-lg bg-[#162b20] hover:bg-[#1d382a] dark:bg-[#e2d4b7] dark:hover:bg-[#efe6d5] text-[#efe6d5] dark:text-[#0f1f17] font-mono font-bold uppercase tracking-wider text-xs border border-[#2f523f] dark:border-[#e2d4b7] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="flex items-center gap-1 px-3 py-1 rounded-md bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-zinc-50 dark:text-zinc-950 font-mono font-bold uppercase tracking-wider text-xs border-2 border-zinc-950 dark:border-zinc-100 shadow-[2px_2px_0px_0px_#52525b] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <span>Next</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -1115,30 +1115,30 @@ export const Expt1ComponentResistor: React.FC = () => {
               )}
             </div>
 
-            <div className="bg-[#fcf9f2] dark:bg-[#162b20] border border-[#c8bca4] dark:border-[#2f523f] rounded-xl p-3.5 space-y-2.5 shadow-sm">
-              <span className="font-mono font-bold text-[#0f1f17] dark:text-[#efe6d5] uppercase tracking-wider block border-b border-[#d4c8ae] dark:border-[#2f523f] pb-2">
+            <div className="bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-500 rounded-xl p-3.5 space-y-2.5 shadow-[4px_4px_0px_0px_#09090b] dark:shadow-[4px_4px_0px_0px_#3f3f46]">
+              <span className="font-mono font-extrabold text-zinc-950 dark:text-zinc-100 uppercase tracking-wider block border-b-2 border-zinc-200 dark:border-zinc-800 pb-2">
                 Technical Specifications
               </span>
 
               {quizAnswerSelected ? (
                 <div className="space-y-2.5">
                   <div>
-                    <span className="text-[10px] font-mono text-[#335141] dark:text-[#c8bca4] uppercase font-bold">Name</span>
-                    <div className="text-sm font-bold text-[#0f1f17] dark:text-[#efe6d5]">{currentQuizItem.name}</div>
+                    <span className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 uppercase font-bold">Name</span>
+                    <div className="text-sm font-bold text-zinc-950 dark:text-zinc-100">{currentQuizItem.name}</div>
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono text-[#335141] dark:text-[#c8bca4] uppercase font-bold">Category</span>
-                    <div className="text-[#0f1f17] dark:text-[#e2d4b7] font-mono font-bold">{currentQuizItem.category}</div>
+                    <span className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 uppercase font-bold">Category</span>
+                    <div className="text-zinc-950 dark:text-zinc-200 font-mono font-bold">{currentQuizItem.category}</div>
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono text-[#335141] dark:text-[#c8bca4] uppercase font-bold">Function</span>
-                    <p className="text-[#335141] dark:text-[#c8bca4] text-xs leading-relaxed mt-0.5">
+                    <span className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 uppercase font-bold">Function</span>
+                    <p className="text-zinc-700 dark:text-zinc-400 text-xs leading-relaxed mt-0.5">
                       {currentQuizItem.description}
                     </p>
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono text-[#335141] dark:text-[#c8bca4] uppercase font-bold">Key Specs</span>
-                    <ul className="list-disc list-inside space-y-1 text-[#335141] dark:text-[#c8bca4] text-xs mt-1">
+                    <span className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 uppercase font-bold">Key Specs</span>
+                    <ul className="list-disc list-inside space-y-1 text-zinc-700 dark:text-zinc-400 text-xs mt-1">
                       {currentQuizItem.keyFeatures.map((f, i) => (
                         <li key={i}>{f}</li>
                       ))}
@@ -1146,14 +1146,14 @@ export const Expt1ComponentResistor: React.FC = () => {
                   </div>
                 </div>
               ) : (
-                <div className="p-4 rounded-lg text-center text-[#335141] dark:text-[#c8bca4] bg-[#f5efe2] dark:bg-[#0f1f17] border border-dashed border-[#c8bca4] dark:border-[#2f523f] font-mono text-[11px]">
+                <div className="p-4 rounded-lg text-center text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-[#09090b] border-2 border-dashed border-zinc-400 dark:border-zinc-700 font-mono text-[11px]">
                   Select an option to inspect specifications.
                 </div>
               )}
 
-              <div className="pt-2.5 border-t border-[#d4c8ae] dark:border-[#2f523f] flex items-center justify-between text-xs font-mono font-bold">
-                <span className="text-[#335141] dark:text-[#c8bca4] uppercase">Score:</span>
-                <span className="text-[#0f1f17] dark:text-[#efe6d5] text-sm tabular-nums">{quizScore} PTS</span>
+              <div className="pt-2.5 border-t-2 border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs font-mono font-extrabold">
+                <span className="text-zinc-600 dark:text-zinc-400 uppercase">Score:</span>
+                <span className="text-zinc-950 dark:text-zinc-100 text-sm tabular-nums">{quizScore} PTS</span>
               </div>
             </div>
           </div>

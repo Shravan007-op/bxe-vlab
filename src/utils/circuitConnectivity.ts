@@ -99,16 +99,31 @@ export function evaluateDiodeWiring(wires: PatchWire[], isReverse: boolean): Wir
       arePinsConnected(wires, 'fwd_volt_neg', 'fwd_d_neg') ||
       arePinsConnected(wires, 'fwd_volt_neg', 'fwd_v_neg');
 
+    const supplyReturnWired = isPinConnectedToAny(wires, 'fwd_v_neg', [
+      'fwd_d_neg',
+      'fwd_volt_neg',
+      'bench_v_neg',
+      'bench_gnd',
+    ]);
+    const benchGndWired = isPinConnectedToAny(wires, 'bench_gnd', [
+      'fwd_v_neg',
+      'fwd_d_neg',
+      'fwd_volt_neg',
+      'bench_v_neg',
+    ]);
+    const groundWired = supplyReturnWired && benchGndWired;
+
     if (!ammeterBridged) missing.push('mA Ammeter loop');
     if (!voltPosWired || !voltNegWired) missing.push('Voltmeter V(+/-)');
+    if (!groundWired) missing.push('Common GND (0-30V (-), D K(-), Bench GND)');
 
-    const isReady = ammeterBridged && voltPosWired && voltNegWired;
+    const isReady = ammeterBridged && voltPosWired && voltNegWired && groundWired;
     return {
       isReady,
       wiredNodesCount: wiredCount,
       missing,
       summary: isReady
-        ? 'FORWARD LOOP WIRED — LIVE METERS ACTIVE'
+        ? 'FORWARD LOOP & GND WIRED — LIVE METERS ACTIVE'
         : `UNWIRED: Connect ${missing.join(' & ')} on Forward section`,
     };
   } else {
@@ -125,16 +140,31 @@ export function evaluateDiodeWiring(wires: PatchWire[], isReverse: boolean): Wir
       arePinsConnected(wires, 'rev_volt_neg', 'rev_d_neg') ||
       arePinsConnected(wires, 'rev_volt_neg', 'rev_v_neg');
 
+    const supplyReturnWired = isPinConnectedToAny(wires, 'rev_v_neg', [
+      'rev_d_neg',
+      'rev_volt_neg',
+      'bench_v_neg',
+      'bench_gnd',
+    ]);
+    const benchGndWired = isPinConnectedToAny(wires, 'bench_gnd', [
+      'rev_v_neg',
+      'rev_d_neg',
+      'rev_volt_neg',
+      'bench_v_neg',
+    ]);
+    const groundWired = supplyReturnWired && benchGndWired;
+
     if (!ammeterBridged) missing.push('µA Ammeter loop');
     if (!voltPosWired || !voltNegWired) missing.push('Voltmeter V(+/-)');
+    if (!groundWired) missing.push('Common GND (0-30V (-), D A(-), Bench GND)');
 
-    const isReady = ammeterBridged && voltPosWired && voltNegWired;
+    const isReady = ammeterBridged && voltPosWired && voltNegWired && groundWired;
     return {
       isReady,
       wiredNodesCount: wiredCount,
       missing,
       summary: isReady
-        ? 'REVERSE LOOP WIRED — LIVE METERS ACTIVE'
+        ? 'REVERSE LOOP & GND WIRED — LIVE METERS ACTIVE'
         : `UNWIRED: Connect ${missing.join(' & ')} on Reverse section`,
     };
   }
@@ -142,8 +172,7 @@ export function evaluateDiodeWiring(wires: PatchWire[], isReverse: boolean): Wir
 
 /**
  * Expt. 4: Full-Wave Bridge Rectifier with Filter (C1 = 100 uF / C2 = 1000 uF) Connectivity
- * Supports both real kit photo sockets (BR ~1/~2, DC+/-, C1/C2, DSO CH1/CH2/GND)
- * and schematic bench pins.
+ * Requires DSO GND -> DC-/RL- common return for live oscilloscope traces.
  */
 export function evaluateRectifierWiring(wires: PatchWire[]): WiringStatus {
   const wiredCount = getUniqueWiredPins(wires).size;
@@ -151,8 +180,8 @@ export function evaluateRectifierWiring(wires: PatchWire[]): WiringStatus {
 
   const usesRealKitSockets =
     wires.some((w) =>
-      ['pin_dc_pos', 'pin_dc_neg', 'pin_dso_gnd'].includes(w.fromPinId) ||
-      ['pin_dc_pos', 'pin_dc_neg', 'pin_dso_gnd'].includes(w.toPinId)
+      ['pin_dc_pos', 'pin_dc_neg', 'pin_dso_gnd', 'pin_br_in1', 'pin_br_in2'].includes(w.fromPinId) ||
+      ['pin_dc_pos', 'pin_dc_neg', 'pin_dso_gnd', 'pin_br_in1', 'pin_br_in2'].includes(w.toPinId)
     );
 
   const dcPosCandidates = ['pin_dc_pos', 'pin_br_pos', 'pin_rl_pos'];
@@ -168,17 +197,18 @@ export function evaluateRectifierWiring(wires: PatchWire[]): WiringStatus {
     (arePinsConnected(wires, 'pin_br_pos', 'pin_rl_pos') &&
       arePinsConnected(wires, 'pin_br_neg', 'pin_rl_neg'));
 
-  const dsoGndWired = usesRealKitSockets
-    ? isPinConnectedToAny(wires, 'pin_dso_gnd', [...dcNegCandidates, 'pin_br_in2'])
-    : true;
+  const dsoGndWired = isPinConnectedToAny(wires, 'pin_dso_gnd', [
+    ...dcNegCandidates,
+    'pin_br_in2',
+  ]);
 
   const c1Connected =
     isPinConnectedToAny(wires, 'pin_c1_pos', dcPosCandidates) &&
-    isPinConnectedToAny(wires, 'pin_c1_neg', dcNegCandidates);
+    isPinConnectedToAny(wires, 'pin_c1_neg', [...dcNegCandidates, 'pin_dso_gnd']);
 
   const c2Connected =
     isPinConnectedToAny(wires, 'pin_c2_pos', dcPosCandidates) &&
-    isPinConnectedToAny(wires, 'pin_c2_neg', dcNegCandidates);
+    isPinConnectedToAny(wires, 'pin_c2_neg', [...dcNegCandidates, 'pin_dso_gnd']);
 
   const legacyCapConnected =
     isPinConnectedToAny(wires, 'pin_cap_pos', dcPosCandidates) &&
@@ -208,7 +238,7 @@ export function evaluateRectifierWiring(wires: PatchWire[]): WiringStatus {
 
   if (!acInputWired) missing.push('AC 12V -> Bridge ~1/~2');
   if (!dcOutWired) missing.push('Bridge DC(+/-) -> RL(+/-)');
-  if (!dsoGndWired) missing.push('DC(-) -> DSO GND');
+  if (!dsoGndWired) missing.push('DC(-) / RL(-) -> DSO GND');
   if (!ch1Connected) missing.push('AC ~1 -> DSO CH1');
   if (!ch2Connected) missing.push('DC(+)/RL(+) -> DSO CH2');
 
@@ -225,37 +255,49 @@ export function evaluateRectifierWiring(wires: PatchWire[]): WiringStatus {
     wiredNodesCount: wiredCount,
     missing,
     summary: isReady
-      ? `RECTIFIER WIRED (${filterLabel}) — DSO ACTIVE`
+      ? `RECTIFIER & GND WIRED (${filterLabel}) — DSO ACTIVE`
       : `UNWIRED: Connect ${missing.join(', ')}`,
   };
 }
 
 /**
  * Expt. 5: BJT Common Emitter Amplifier Connectivity (VHS Electronics Board)
+ * Requires unified common ground across FG GND, GND (In), GND (Out), and Bench/DSO GND.
  */
 export function evaluateBjtWiring(wires: PatchWire[]): WiringStatus {
   const wiredCount = getUniqueWiredPins(wires).size;
   const missing: string[] = [];
 
   const vccWired = arePinsConnected(wires, 'pin_vcc_src', 'pin_vcc');
-  const gndNodes = ['pin_gnd_in', 'pin_gnd_out'];
-  const fgGndWired = isPinConnectedToAny(wires, 'pin_fg_gnd', gndNodes);
+  const fgGndWired = isPinConnectedToAny(wires, 'pin_fg_gnd', ['pin_gnd_in', 'pin_gnd_out']);
+  const commonGndWired = arePinsConnected(wires, 'pin_gnd_in', 'pin_gnd_out');
+  const benchGndWired = isPinConnectedToAny(wires, 'pin_bench_gnd', [
+    'pin_gnd_in',
+    'pin_gnd_out',
+    'pin_fg_gnd',
+  ]);
+  const groundComplete = fgGndWired && commonGndWired && benchGndWired;
+
   const inputWired = isPinConnectedToAny(wires, 'pin_fg_sig', ['pin_cin', 'pin_tp_base']);
 
-  const ch1Connected = isPinConnectedToAny(wires, 'pin_dso_ch1', ['pin_fg_sig', 'pin_cin', 'pin_tp_base']);
+  const ch1Connected =
+    groundComplete &&
+    isPinConnectedToAny(wires, 'pin_dso_ch1', ['pin_fg_sig', 'pin_cin', 'pin_tp_base']);
   const ch2Connected =
     vccWired &&
-    fgGndWired &&
+    groundComplete &&
     inputWired &&
     isPinConnectedToAny(wires, 'pin_dso_ch2', ['pin_cout', 'pin_tp_coll']);
 
   if (!vccWired) missing.push('+12V PSU -> +VCC');
-  if (!fgGndWired) missing.push('FG GND -> Board GND');
+  if (!fgGndWired) missing.push('FG GND -> GND (In)');
+  if (!commonGndWired) missing.push('GND (In) <-> GND (Out)');
+  if (!benchGndWired) missing.push('GND -> Bench/DSO GND');
   if (!inputWired) missing.push('FG Signal -> CIN');
   if (!ch1Connected) missing.push('DSO CH1');
-  if (!ch2Connected && vccWired && fgGndWired && inputWired) missing.push('DSO CH2 -> COUT');
+  if (!ch2Connected && vccWired && groundComplete && inputWired) missing.push('DSO CH2 -> COUT');
 
-  const isReady = vccWired && fgGndWired && inputWired && ch2Connected;
+  const isReady = vccWired && groundComplete && inputWired && ch2Connected;
   return {
     isReady,
     ch1Connected,
@@ -263,7 +305,7 @@ export function evaluateBjtWiring(wires: PatchWire[]): WiringStatus {
     wiredNodesCount: wiredCount,
     missing,
     summary: isReady
-      ? 'AMPLIFIER STAGE WIRED — DSO ACTIVE'
+      ? 'AMPLIFIER & COMMON GND WIRED — DSO ACTIVE'
       : `UNWIRED: Connect ${missing.join(', ')}`,
   };
 }
@@ -332,7 +374,7 @@ function detectBranchResistanceKohm(
 
 /**
  * Expt. 6: IC 741 Op-Amp Connectivity (Hi-Tech Electronics Pune - 30 Board)
- * Resolves wired 1 kOhm and 10 kOhm resistors in R1 and Rf branches from patch cords.
+ * Resolves wired 1 kOhm and 10 kOhm resistors and enforces FG GND, Op-Amp supply GND, and Bench/DSO GND.
  */
 export function evaluateOpAmpWiring(
   wires: PatchWire[],
@@ -342,11 +384,11 @@ export function evaluateOpAmpWiring(
   const missing: string[] = [];
 
   const adj = buildWireAdjacency(wires);
-  const gndSeeds = ['pin_op_gnd_top', 'pin_gnd_1', 'pin_gnd_2', 'pin_gnd_3'];
-  const netGnd = new Set<string>();
-  for (const seed of gndSeeds) {
+  const gndBusSeeds = ['pin_gnd_1', 'pin_gnd_2', 'pin_gnd_3'];
+  const netGndBus = new Set<string>();
+  for (const seed of gndBusSeeds) {
     for (const p of getConnectedComponent(adj, seed)) {
-      netGnd.add(p);
+      netGndBus.add(p);
     }
   }
 
@@ -357,7 +399,10 @@ export function evaluateOpAmpWiring(
 
   const vposWired = arePinsConnected(wires, 'pin_psu_pos', 'pin_op_vpos');
   const vnegWired = arePinsConnected(wires, 'pin_psu_neg', 'pin_op_vneg');
-  const gndWired = netGnd.has('pin_fg_gnd');
+  const fgGndWired = netGndBus.has('pin_fg_gnd');
+  const opAmpGndWired = netGndBus.has('pin_op_gnd_top');
+  const benchGndWired = netGndBus.has('pin_bench_gnd');
+  const gndWired = fgGndWired && opAmpGndWired && benchGndWired;
 
   // Detect feedback resistor Rf between Pin 2 (-) and Pin 6 (OUT)
   let detectedRfKohm = detectBranchResistanceKohm(adj, netPin2, netPin6);
@@ -376,22 +421,30 @@ export function evaluateOpAmpWiring(
     const fgToInv = detectedR1Kohm !== null || legacyInvDirect;
 
     const nonInvGnd =
-      netGnd.has('pin_op_3') ||
-      (netPin3.has('pin_noninv_in') && netGnd.has('pin_noninv_in'));
+      netGndBus.has('pin_op_3') ||
+      (netPin3.has('pin_noninv_in') && netGndBus.has('pin_noninv_in'));
 
     inputPathWired = fgToInv && nonInvGnd;
     if (!fgToInv) missing.push('FG Vin -> 1kΩ/10kΩ (R1) -> Pin 2 (-)');
     if (!nonInvGnd) missing.push('Pin 3 (+) -> GND');
-    ch1Connected = isPinConnectedToAny(wires, 'pin_dso_ch1', ['pin_fg_sig', 'pin_r1_in', 'pin_10k_1']);
+    ch1Connected =
+      gndWired &&
+      isPinConnectedToAny(wires, 'pin_dso_ch1', ['pin_fg_sig', 'pin_r1_in', 'pin_10k_1']);
   } else {
-    const fgToNonInv = netFgSig.has('pin_op_3') || netFgSig.has('pin_noninv_in') && netPin3.has('pin_noninv_in');
-    detectedR1Kohm = detectBranchResistanceKohm(adj, netGnd, netPin2);
-    const legacyPin2Direct = netGnd.has('pin_op_2') || (netGnd.has('pin_r1_in') && netPin2.has('pin_r1_in'));
+    const fgToNonInv =
+      netFgSig.has('pin_op_3') ||
+      (netFgSig.has('pin_noninv_in') && netPin3.has('pin_noninv_in'));
+    detectedR1Kohm = detectBranchResistanceKohm(adj, netGndBus, netPin2);
+    const legacyPin2Direct =
+      netGndBus.has('pin_op_2') ||
+      (netGndBus.has('pin_r1_in') && netPin2.has('pin_r1_in'));
 
     inputPathWired = fgToNonInv && (detectedR1Kohm !== null || legacyPin2Direct);
     if (!fgToNonInv) missing.push('FG Vin -> Pin 3 (+)');
     if (detectedR1Kohm === null && !legacyPin2Direct) missing.push('GND -> 1kΩ/10kΩ (R1) -> Pin 2 (-)');
-    ch1Connected = isPinConnectedToAny(wires, 'pin_dso_ch1', ['pin_fg_sig', 'pin_op_3', 'pin_noninv_in']);
+    ch1Connected =
+      gndWired &&
+      isPinConnectedToAny(wires, 'pin_dso_ch1', ['pin_fg_sig', 'pin_op_3', 'pin_noninv_in']);
   }
 
   const ch2Connected =
@@ -404,7 +457,9 @@ export function evaluateOpAmpWiring(
 
   if (!vposWired) missing.push('+12V PSU -> +Vcc');
   if (!vnegWired) missing.push('-12V PSU -> -Vcc');
-  if (!gndWired) missing.push('FG GND -> Board GND');
+  if (!fgGndWired) missing.push('FG GND -> GND Bus');
+  if (!opAmpGndWired) missing.push('Op-Amp Supply GND -> GND Bus');
+  if (!benchGndWired) missing.push('PSU/DSO GND -> GND Bus');
   if (!feedbackWired) missing.push('Feedback Rf (1kΩ/10kΩ): Pin 2 <-> Pin 6');
   if (!ch1Connected) missing.push('DSO CH1');
   if (!ch2Connected && vposWired && vnegWired && gndWired && feedbackWired && inputPathWired) {

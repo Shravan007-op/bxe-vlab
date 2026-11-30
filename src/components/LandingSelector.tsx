@@ -42,7 +42,7 @@ export const EXPERIMENTS_CATALOG: CatalogEntry[] = [
     title: 'Expt. 5: Single-Stage BJT Common Emitter Amplifier',
     shortName: 'Single-Stage BJT Common Emitter Amplifier',
     kitName: 'VHS Electronics R.C Coupled Kit',
-    description: 'BC547 common-emitter stage, emitter bypass Ce, 180° inversion & live DSO.',
+    description: 'BC547 bypassed common-emitter stage (Av ≈ 150), 180° inversion & live DSO.',
   },
   {
     id: 'expt6',
@@ -58,7 +58,7 @@ export const EXPERIMENTS_CATALOG: CatalogEntry[] = [
     title: 'Expt. 7 & 8: Digital IC Trainer (Logic Gates & Adders)',
     shortName: 'Digital IC Trainer (Logic Gates & Adders)',
     kitName: '14-Pin DIP TTL Logic Trainer',
-    description: '7408/7432/7404/7400/7402/7486 & Half/Full Adder patching with truth-table check.',
+    description: '7408/7432/7404/7400/7402/7486 & Half/Full Adder simulation on external trainer.',
   },
 ];
 
@@ -97,35 +97,35 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
   };
 
   return (
-    <div className="min-h-[calc(100vh-3rem)] w-full flex items-center justify-center p-4">
-      <div className="w-full max-w-[640px] bg-white dark:bg-[#141416] border border-zinc-300 dark:border-zinc-800 rounded-xl shadow-sm overflow-hidden">
+    <div className="min-h-[calc(100vh-3.25rem)] w-full flex items-center justify-center p-4">
+      <div className="w-full max-w-[660px] bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-200 rounded-xl shadow-[6px_6px_0px_0px_#09090b] dark:shadow-[6px_6px_0px_0px_#3f3f46] overflow-hidden">
         {/* Binder Spine Header */}
-        <div className="px-4 py-3 bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-300 dark:border-zinc-800 flex items-center justify-between gap-2">
+        <div className="px-4 py-3 bg-zinc-100 dark:bg-[#1c1c1f] border-b-2 border-zinc-950 dark:border-zinc-700 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             {isFileOpen ? (
-              <FolderOpen className="w-4 h-4 text-zinc-700 dark:text-zinc-200 shrink-0" />
+              <FolderOpen className="w-4 h-4 text-zinc-950 dark:text-zinc-100 shrink-0" />
             ) : (
-              <FolderClosed className="w-4 h-4 text-zinc-600 dark:text-zinc-400 shrink-0" />
+              <FolderClosed className="w-4 h-4 text-zinc-700 dark:text-zinc-300 shrink-0" />
             )}
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100 truncate">
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-950 dark:text-zinc-100 truncate">
               BXE Lab File // AISSMS IOIT
             </span>
           </div>
-          <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400 uppercase shrink-0">
+          <span className="px-2 py-0.5 rounded-md bg-zinc-950 text-zinc-100 dark:bg-zinc-200 dark:text-zinc-950 font-mono text-[10px] font-bold uppercase shrink-0">
             6 Experiments
           </span>
         </div>
 
         {!isFileOpen ? (
           <div className="p-6 space-y-5">
-            <div className="border border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090b] p-5 rounded-lg space-y-2">
-              <div className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+            <div className="border-2 border-zinc-950 dark:border-zinc-600 bg-zinc-100 dark:bg-[#09090b] p-5 rounded-xl space-y-2 shadow-[4px_4px_0px_0px_#09090b] dark:shadow-[4px_4px_0px_0px_#27272a]">
+              <div className="font-mono text-[11px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
                 Basic Electronics Engineering Lab
               </div>
-              <h1 className="font-heading text-xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
+              <h1 className="font-heading text-xl font-bold text-zinc-950 dark:text-zinc-100 tracking-tight">
                 AISSMS IOIT Virtual Electronics Lab
               </h1>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 font-sans leading-relaxed">
+              <p className="text-xs text-zinc-700 dark:text-zinc-400 font-sans leading-relaxed">
                 Open the lab file to select an experiment from the dropdown and patch circuits on the hardware trainer boards.
               </p>
             </div>
@@ -134,7 +134,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
               <button
                 type="button"
                 onClick={() => setIsFileOpen(true)}
-                className="px-5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-200 dark:hover:bg-white text-zinc-100 dark:text-zinc-950 font-mono text-xs font-bold uppercase tracking-wider border border-zinc-900 dark:border-zinc-200 transition-colors flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 font-mono text-xs font-bold uppercase tracking-wider border-2 border-zinc-950 dark:border-zinc-100 shadow-[3px_3px_0px_0px_#52525b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center gap-2 cursor-pointer"
               >
                 <FolderOpen className="w-4 h-4" />
                 <span>Open Lab File</span>
@@ -147,7 +147,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
                   setInstantOpen(true);
                   setIsFileOpen(true);
                 }}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 font-mono text-[11px] uppercase cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-zinc-100 dark:bg-[#1c1c1f] dark:hover:bg-zinc-800 text-zinc-900 dark:text-zinc-200 border-2 border-zinc-950 dark:border-zinc-500 shadow-[2px_2px_0px_0px_#09090b] dark:shadow-[2px_2px_0px_0px_#3f3f46] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none font-mono text-[11px] font-bold uppercase cursor-pointer transition-all"
               >
                 <Zap className="w-3.5 h-3.5" />
                 <span>Instant Open</span>
@@ -162,7 +162,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
             <div className="space-y-1.5">
               <label
                 htmlFor="expt-select"
-                className="block font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400"
+                className="block font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300"
               >
                 Select Experiment
               </label>
@@ -170,7 +170,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
                 id="expt-select"
                 value={selectedId}
                 onChange={(e) => setSelectedId(e.target.value as ExperimentId)}
-                className="w-full px-3 py-2.5 text-xs font-mono font-medium bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-zinc-700 rounded-lg text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-500 cursor-pointer"
+                className="w-full px-3 py-2.5 text-xs font-mono font-bold bg-zinc-100 dark:bg-[#09090b] border-2 border-zinc-950 dark:border-zinc-500 rounded-lg text-zinc-950 dark:text-zinc-100 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-200 cursor-pointer shadow-[2px_2px_0px_0px_#09090b] dark:shadow-[2px_2px_0px_0px_#27272a]"
               >
                 {EXPERIMENTS_CATALOG.map((exp) => (
                   <option key={exp.id} value={exp.id}>
@@ -180,7 +180,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
               </select>
             </div>
 
-            <div className="border border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090b] rounded-lg divide-y divide-zinc-200 dark:divide-zinc-800 overflow-hidden">
+            <div className="border-2 border-zinc-950 dark:border-zinc-600 bg-zinc-100 dark:bg-[#09090b] rounded-xl divide-y-2 divide-zinc-950/15 dark:divide-zinc-800 overflow-hidden">
               {EXPERIMENTS_CATALOG.map((exp, idx) => {
                 const isSelected = exp.id === selectedId;
                 return (
@@ -189,27 +189,27 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
                     type="button"
                     onClick={() => setSelectedId(exp.id)}
                     style={instantOpen ? undefined : { animationDelay: `${idx * 42}ms` }}
-                    className={`w-full text-left px-3 py-2 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                    className={`w-full text-left px-3 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                       instantOpen ? '' : 'animate-stagger-pop'
                     } ${
                       isSelected
-                        ? 'bg-zinc-200/80 dark:bg-zinc-800 text-zinc-950 dark:text-white'
-                        : 'hover:bg-zinc-200/50 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-300'
+                        ? 'bg-zinc-200 dark:bg-[#1c1c1f] text-zinc-950 dark:text-white font-bold'
+                        : 'hover:bg-zinc-200/60 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-300'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span
-                        className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-md border shrink-0 ${
+                        className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-md border-2 shrink-0 ${
                           isSelected
-                            ? 'bg-zinc-900 text-zinc-100 border-zinc-900 dark:bg-zinc-200 dark:text-zinc-950 dark:border-zinc-200'
-                            : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-300 dark:border-zinc-700'
+                            ? 'bg-zinc-950 text-zinc-100 border-zinc-950 dark:bg-zinc-100 dark:text-zinc-950 dark:border-zinc-100'
+                            : 'bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-300 border-zinc-950/40 dark:border-zinc-700'
                         }`}
                       >
                         {exp.code}
                       </span>
-                      <span className="text-xs font-medium truncate">{exp.shortName}</span>
+                      <span className="text-xs font-semibold truncate">{exp.shortName}</span>
                     </div>
-                    <span className="hidden sm:inline font-mono text-[10px] text-zinc-500 dark:text-zinc-400 truncate max-w-[180px]">
+                    <span className="hidden sm:inline font-mono text-[10px] text-zinc-600 dark:text-zinc-400 truncate max-w-[180px]">
                       {exp.kitName}
                     </span>
                   </button>
@@ -217,15 +217,15 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
               })}
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-zinc-200 dark:border-zinc-800">
-              <div className="text-[11px] font-mono text-zinc-600 dark:text-zinc-400 min-w-0 truncate">
-                <span className="text-zinc-900 dark:text-zinc-100 font-bold">{selectedMeta.code}:</span>{' '}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t-2 border-zinc-950/15 dark:border-zinc-800">
+              <div className="text-[11px] font-mono text-zinc-700 dark:text-zinc-400 min-w-0 truncate">
+                <span className="text-zinc-950 dark:text-zinc-100 font-bold">{selectedMeta.code}:</span>{' '}
                 {selectedMeta.description}
               </div>
 
               <button
                 type="submit"
-                className="px-5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-200 dark:hover:bg-white text-zinc-100 dark:text-zinc-950 font-mono text-xs font-bold uppercase tracking-wider border border-zinc-900 dark:border-zinc-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="px-5 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 font-mono text-xs font-bold uppercase tracking-wider border-2 border-zinc-950 dark:border-zinc-100 shadow-[3px_3px_0px_0px_#52525b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
               >
                 <span>Proceed</span>
                 <ChevronRight className="w-4 h-4" />

@@ -88,17 +88,17 @@ export const RotaryKnob: React.FC<RotaryKnobProps> = ({
   });
 
   return (
-    <div className="bg-[#f5efe2] dark:bg-[#1d382a] border border-[#c8bca4] dark:border-[#2f523f] rounded-lg p-2.5 flex items-center justify-between gap-2.5 select-none">
+    <div className="bg-zinc-100 dark:bg-[#1c1c1f] border-2 border-zinc-950 dark:border-zinc-500 rounded-lg p-2.5 flex items-center justify-between gap-2.5 select-none">
       {/* Left: Label, Readout & Fine Stepper */}
       <div className="flex-1 min-w-0">
-        <div className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#335141] dark:text-[#c8bca4] truncate">
+        <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 truncate">
           {label}
         </div>
-        <div className="font-mono tabular-nums text-sm font-bold text-[#0f1f17] dark:text-[#efe6d5] mt-0.5">
+        <div className="font-mono tabular-nums text-sm font-bold text-zinc-950 dark:text-zinc-100 mt-0.5">
           {value.toFixed(precision)} {unit}
         </div>
         {subLabel && (
-          <div className="text-[10px] font-mono text-[#5c7263] dark:text-[#c8bca4]/80 mt-0.5 truncate">
+          <div className="text-[10px] font-mono text-zinc-600 dark:text-zinc-400 mt-0.5 truncate">
             {subLabel}
           </div>
         )}
@@ -106,7 +106,7 @@ export const RotaryKnob: React.FC<RotaryKnobProps> = ({
           <button
             type="button"
             onClick={() => onChange(clampAndSnap(value - step))}
-            className="px-1.5 py-0.5 rounded-md bg-[#fcf9f2] hover:bg-[#e2d4b7] dark:bg-[#162b20] dark:hover:bg-[#254735] border border-[#c8bca4] dark:border-[#2f523f] text-[#0f1f17] dark:text-[#efe6d5] cursor-pointer transition-colors"
+            className="px-1.5 py-0.5 rounded-md bg-white hover:bg-zinc-200 dark:bg-[#141416] dark:hover:bg-zinc-800 border-2 border-zinc-950 dark:border-zinc-500 text-zinc-950 dark:text-zinc-100 cursor-pointer transition-colors"
             aria-label={`Decrease ${label}`}
             title={`Decrease by ${step} ${unit}`}
           >
@@ -115,13 +115,13 @@ export const RotaryKnob: React.FC<RotaryKnobProps> = ({
           <button
             type="button"
             onClick={() => onChange(clampAndSnap(value + step))}
-            className="px-1.5 py-0.5 rounded-md bg-[#fcf9f2] hover:bg-[#e2d4b7] dark:bg-[#162b20] dark:hover:bg-[#254735] border border-[#c8bca4] dark:border-[#2f523f] text-[#0f1f17] dark:text-[#efe6d5] cursor-pointer transition-colors"
+            className="px-1.5 py-0.5 rounded-md bg-white hover:bg-zinc-200 dark:bg-[#141416] dark:hover:bg-zinc-800 border-2 border-zinc-950 dark:border-zinc-500 text-zinc-950 dark:text-zinc-100 cursor-pointer transition-colors"
             aria-label={`Increase ${label}`}
             title={`Increase by ${step} ${unit}`}
           >
             <Plus className="w-3 h-3" />
           </button>
-          <span className="text-[9px] font-mono text-[#5c7263] dark:text-[#c8bca4]/80 ml-1 tabular-nums">
+          <span className="text-[9px] font-mono text-zinc-600 dark:text-zinc-400 ml-1 tabular-nums">
             {min}..{max}{unit}
           </span>
         </div>
@@ -142,7 +142,7 @@ export const RotaryKnob: React.FC<RotaryKnobProps> = ({
         onWheel={handleWheel}
         onKeyDown={handleKeyDown}
         title="Drag up/down, scroll wheel, or use arrow keys to adjust"
-        className={`allow-round relative w-14 h-14 flex items-center justify-center shrink-0 cursor-ns-resize focus:outline-none focus:ring-2 focus:ring-[#e2d4b7] ${
+        className={`allow-round relative w-14 h-14 flex items-center justify-center shrink-0 cursor-ns-resize focus:outline-none focus:ring-2 focus:ring-zinc-400 ${
           isDragging ? 'scale-105' : ''
         }`}
       >
@@ -155,23 +155,23 @@ export const RotaryKnob: React.FC<RotaryKnobProps> = ({
             <div
               className={`mx-auto w-0.5 transition-colors duration-150 ${
                 i % 5 === 0 ? 'h-1.5' : 'h-1'
-              } ${t.active ? 'bg-[#b45309] dark:bg-[#f59e0b]' : 'bg-[#c8bca4] dark:bg-[#2f523f]'}`}
+              } ${t.active ? 'bg-amber-600 dark:bg-amber-400' : 'bg-zinc-400 dark:bg-zinc-600'}`}
             />
           </div>
         ))}
 
         <div
-          className={`allow-round w-10 h-10 border border-[#8c7d62] dark:border-[#e2d4b7]/50 relative flex items-center justify-center ${
+          className={`allow-round w-10 h-10 border-2 border-zinc-950 dark:border-zinc-300 relative flex items-center justify-center ${
             isDragging ? '' : 'transition-transform duration-75 ease-out'
           }`}
           style={{
             transform: `rotate(${angleDeg}deg)`,
             background:
-              'radial-gradient(circle at 35% 30%, #274a37 0%, #162b20 70%, #0f1f17 100%)',
+              'radial-gradient(circle at 35% 30%, #3f3f46 0%, #18181b 70%, #09090b 100%)',
           }}
         >
-          <div className="absolute top-1 left-1/2 -translate-x-1/2 w-0.5 h-3 bg-[#efe6d5]" />
-          <div className="allow-round w-1.5 h-1.5 bg-[#1d382a] border border-[#e2d4b7]/60" />
+          <div className="allow-round absolute top-1 left-1/2 -translate-x-1/2 w-0.5 h-3 bg-zinc-100" />
+          <div className="allow-round w-1.5 h-1.5 bg-zinc-800 border border-zinc-400/70" />
         </div>
       </div>
     </div>

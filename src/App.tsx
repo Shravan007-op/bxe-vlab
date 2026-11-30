@@ -105,27 +105,27 @@ export function App() {
         return <Expt6OpAmp741 />;
       case 'expt7':
         return (
-          <div className="max-w-lg mx-auto my-12 bg-white dark:bg-[#141416] border border-zinc-300 dark:border-zinc-800 rounded-xl p-6 text-center space-y-4 shadow-sm">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          <div className="max-w-lg mx-auto my-12 bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-200 rounded-xl p-6 text-center space-y-4 shadow-[6px_6px_0px_0px_#09090b] dark:shadow-[6px_6px_0px_0px_#3f3f46]">
+            <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
               EXP-07/08 // External Digital IC Trainer
             </div>
-            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+            <h2 className="font-heading text-lg font-bold text-zinc-950 dark:text-zinc-100">
               Redirecting to Digital IC Simulator...
             </h2>
-            <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
+            <p className="text-xs font-mono text-zinc-700 dark:text-zinc-400">
               Opening {EXTERNAL_DIGITAL_SIM_URL} — click Return to Homepage to cancel.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
               <a
                 href={EXTERNAL_DIGITAL_SIM_URL}
-                className="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+                className="px-4 py-2 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 border-2 border-zinc-950 dark:border-zinc-100 shadow-[3px_3px_0px_0px_#52525b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none font-mono text-xs font-bold uppercase tracking-wider transition-all"
               >
                 Open Simulator
               </a>
               <button
                 type="button"
                 onClick={handleReturnToHomepage}
-                className="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 font-mono text-xs font-semibold uppercase cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-white hover:bg-zinc-100 dark:bg-[#1c1c1f] dark:hover:bg-zinc-800 text-zinc-950 dark:text-zinc-100 border-2 border-zinc-950 dark:border-zinc-400 shadow-[2px_2px_0px_0px_#09090b] dark:shadow-[2px_2px_0px_0px_#3f3f46] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none font-mono text-xs font-bold uppercase cursor-pointer transition-all"
               >
                 Return to Homepage
               </button>
@@ -138,7 +138,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-100 dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100">
+    <div className="min-h-screen flex flex-col bg-[#f4f4f0] dark:bg-[#09090b] text-zinc-950 dark:text-zinc-100">
       <TopBar
         activeExperiment={activeExperiment}
         activeExperimentCode={activeMeta?.code}

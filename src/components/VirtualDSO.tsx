@@ -63,7 +63,7 @@ export const VirtualDSO: React.FC<VirtualDSOProps> = ({
     yPos: 0,
     dcCoupled: signalMode === 'DC',
     invert: false,
-    color: '#efe6d5',
+    color: '#f4f4f5',
   });
   const [timebase, setTimebase] = useState<DsoTimebaseState>({
     timePerDivMs: initialTimePerDivMs,
@@ -114,10 +114,10 @@ export const VirtualDSO: React.FC<VirtualDSOProps> = ({
       const cellW = w / cols;
       const cellH = h / rows;
 
-      ctx.fillStyle = '#0a1610';
+      ctx.fillStyle = '#090b0a';
       ctx.fillRect(0, 0, w, h);
 
-      ctx.strokeStyle = 'rgba(226, 212, 183, 0.08)';
+      ctx.strokeStyle = 'rgba(244, 244, 245, 0.09)';
       ctx.lineWidth = 1;
       for (let i = 1; i < cols; i++) {
         ctx.beginPath();
@@ -132,7 +132,7 @@ export const VirtualDSO: React.FC<VirtualDSOProps> = ({
         ctx.stroke();
       }
 
-      ctx.strokeStyle = 'rgba(226, 212, 183, 0.22)';
+      ctx.strokeStyle = 'rgba(244, 244, 245, 0.24)';
       ctx.beginPath();
       ctx.moveTo(w / 2, 0);
       ctx.lineTo(w / 2, h);
@@ -262,30 +262,30 @@ export const VirtualDSO: React.FC<VirtualDSOProps> = ({
   };
 
   return (
-    <div className="bg-[#fcf9f2] dark:bg-[#162b20] border border-[#c8bca4] dark:border-[#2f523f] rounded-xl p-3 space-y-2.5 text-xs shadow-sm">
+    <div className="bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-200 rounded-xl p-3 space-y-2.5 text-xs shadow-[4px_4px_0px_0px_#09090b] dark:shadow-[4px_4px_0px_0px_#3f3f46]">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4c8ae] dark:border-[#2f523f] pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-zinc-950/15 dark:border-zinc-700 pb-2">
         <div className="flex items-center gap-2">
-          <Activity className="w-3.5 h-3.5 text-[#162b20] dark:text-[#e2d4b7]" />
-          <span className="font-mono font-bold tracking-wider text-[#0f1f17] dark:text-[#efe6d5] uppercase">
+          <Activity className="w-3.5 h-3.5 text-zinc-950 dark:text-zinc-200" />
+          <span className="font-mono font-bold tracking-wider text-zinc-950 dark:text-zinc-100 uppercase">
             {title}
           </span>
         </div>
         <div className="flex items-center gap-1.5 text-[10px] font-mono tabular-nums">
           <span
-            className={`px-2 py-0.5 rounded-md border ${
+            className={`px-2 py-0.5 rounded-md border-2 font-bold ${
               ch1Connected
-                ? 'bg-amber-500/15 text-amber-800 dark:text-[#f59e0b] border-amber-500/40'
-                : 'bg-[#ebe2ce] dark:bg-[#1d382a] text-[#5c7263] dark:text-[#c8bca4] border-[#c8bca4] dark:border-[#2f523f]'
+                ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500'
+                : 'bg-zinc-100 dark:bg-[#1c1c1f] text-zinc-600 dark:text-zinc-400 border-zinc-400 dark:border-zinc-600'
             }`}
           >
             {ch1Label}: {ch1Connected ? (signalMode === 'DC' ? `${dcCh1Val.toFixed(2)}V` : `${ch1DisplayVpp.toFixed(2)}Vpp`) : 'UNWIRED'}
           </span>
           <span
-            className={`px-2 py-0.5 rounded-md border ${
+            className={`px-2 py-0.5 rounded-md border-2 font-bold ${
               ch2Connected
-                ? 'bg-[#162b20] text-[#efe6d5] dark:bg-[#1d382a] dark:text-[#efe6d5] border-[#2f523f]'
-                : 'bg-[#ebe2ce] dark:bg-[#1d382a] text-[#5c7263] dark:text-[#c8bca4] border-[#c8bca4] dark:border-[#2f523f]'
+                ? 'bg-zinc-950 text-zinc-100 dark:bg-zinc-100 dark:text-zinc-950 border-zinc-950 dark:border-zinc-100'
+                : 'bg-zinc-100 dark:bg-[#1c1c1f] text-zinc-600 dark:text-zinc-400 border-zinc-400 dark:border-zinc-600'
             }`}
           >
             {ch2Label}: {ch2Connected ? (signalMode === 'DC' ? `${dcCh2Val.toFixed(2)}V` : `${ch2DisplayVpp.toFixed(2)}Vpp`) : 'UNWIRED'}
@@ -295,40 +295,40 @@ export const VirtualDSO: React.FC<VirtualDSOProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
         {/* Left: CRT Graticule */}
-        <div className="lg:col-span-2 relative border border-[#2f523f] bg-[#0a1610] rounded-lg overflow-hidden">
+        <div className="lg:col-span-2 relative border-2 border-zinc-950 dark:border-zinc-500 bg-[#090b0a] rounded-lg overflow-hidden">
           <canvas ref={canvasRef} width={640} height={240} className="w-full h-[210px] block" />
           <div className="dso-scanlines absolute inset-0 pointer-events-none" />
-          <div className="absolute top-1.5 left-2 flex items-center gap-3 text-[10px] font-mono tabular-nums pointer-events-none bg-[#0a1610]/85 px-2 py-0.5 border border-[#2f523f] rounded-md">
-            <span className="text-[#f59e0b]">
+          <div className="absolute top-1.5 left-2 flex items-center gap-3 text-[10px] font-mono tabular-nums pointer-events-none bg-[#090b0a]/90 px-2 py-0.5 border border-zinc-600 rounded-md">
+            <span className="text-amber-400 font-bold">
               CH1: {ch1Connected ? `${ch1.voltsPerDiv}V/div` : 'NC'}
             </span>
-            <span className="text-[#efe6d5]">
+            <span className="text-zinc-100 font-bold">
               CH2: {ch2Connected ? `${ch2.voltsPerDiv}V/div` : 'NC'}
             </span>
-            <span className="text-[#c8bca4]">
+            <span className="text-zinc-400">
               {signalMode === 'DC' ? 'DC COUPLED' : `TB: ${timebase.timePerDivMs}ms/div`}
             </span>
           </div>
           {!ch1Connected && !ch2Connected && (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <span className="px-3 py-1 bg-[#0a1610]/90 border border-[#2f523f] rounded-lg font-mono text-[11px] text-[#f59e0b]">
-                PATCH DSO CH1 / CH2 PROBES TO VIEW TRACES
+              <span className="px-3 py-1.5 bg-[#090b0a]/95 border-2 border-zinc-400 rounded-lg font-mono text-[11px] font-bold text-amber-400">
+                PATCH DSO CH1 / CH2 &amp; GND TO VIEW TRACES
               </span>
             </div>
           )}
         </div>
 
         {/* Right: Channel Controls & Verification */}
-        <div className="flex flex-col justify-between gap-2 bg-[#f5efe2] dark:bg-[#0f1f17] border border-[#c8bca4] dark:border-[#2f523f] rounded-lg p-2.5 font-mono">
+        <div className="flex flex-col justify-between gap-2 bg-zinc-100 dark:bg-[#1c1c1f] border-2 border-zinc-950 dark:border-zinc-600 rounded-lg p-2.5 font-mono">
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-1">
               <button
                 type="button"
                 onClick={() => setCh1((p) => ({ ...p, enabled: !p.enabled }))}
-                className={`px-2 py-0.5 rounded-md text-[10px] font-bold border cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-2 py-0.5 rounded-md text-[10px] font-bold border-2 cursor-pointer whitespace-nowrap shrink-0 ${
                   ch1.enabled
-                    ? 'bg-amber-500/20 text-amber-800 dark:text-[#f59e0b] border-amber-500/50'
-                    : 'bg-[#fcf9f2] dark:bg-[#1d382a] text-[#5c7263] dark:text-[#c8bca4] border-[#c8bca4] dark:border-[#2f523f]'
+                    ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-500'
+                    : 'bg-white dark:bg-[#141416] text-zinc-600 dark:text-zinc-400 border-zinc-400 dark:border-zinc-600'
                 }`}
               >
                 CH1 {ch1.enabled ? 'ON' : 'OFF'}
@@ -337,7 +337,7 @@ export const VirtualDSO: React.FC<VirtualDSOProps> = ({
                 value={ch1.voltsPerDiv}
                 onChange={(e) => setCh1((p) => ({ ...p, voltsPerDiv: parseFloat(e.target.value) }))}
                 aria-label="CH1 Volts per Division"
-                className="bg-[#fcf9f2] dark:bg-[#1d382a] border border-[#c8bca4] dark:border-[#2f523f] text-[#0f1f17] dark:text-[#efe6d5] px-1.5 py-0.5 rounded-md text-[11px]"
+                className="bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-500 text-zinc-950 dark:text-zinc-100 px-1.5 py-0.5 rounded-md text-[11px] font-bold"
               >
                 {VOLTS_DIV_STEPS.map((v) => (
                   <option key={v} value={v}>{v} V/div</option>
@@ -349,10 +349,10 @@ export const VirtualDSO: React.FC<VirtualDSOProps> = ({
               <button
                 type="button"
                 onClick={() => setCh2((p) => ({ ...p, enabled: !p.enabled }))}
-                className={`px-2 py-0.5 rounded-md text-[10px] font-bold border cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-2 py-0.5 rounded-md text-[10px] font-bold border-2 cursor-pointer whitespace-nowrap shrink-0 ${
                   ch2.enabled
-                    ? 'bg-[#162b20] text-[#efe6d5] dark:bg-[#e2d4b7] dark:text-[#0f1f17] border-[#2f523f] dark:border-[#e2d4b7]'
-                    : 'bg-[#fcf9f2] dark:bg-[#1d382a] text-[#5c7263] dark:text-[#c8bca4] border-[#c8bca4] dark:border-[#2f523f]'
+                    ? 'bg-zinc-950 text-zinc-100 dark:bg-zinc-100 dark:text-zinc-950 border-zinc-950 dark:border-zinc-100'
+                    : 'bg-white dark:bg-[#141416] text-zinc-600 dark:text-zinc-400 border-zinc-400 dark:border-zinc-600'
                 }`}
               >
                 CH2 {ch2.enabled ? 'ON' : 'OFF'}
@@ -361,7 +361,7 @@ export const VirtualDSO: React.FC<VirtualDSOProps> = ({
                 value={ch2.voltsPerDiv}
                 onChange={(e) => setCh2((p) => ({ ...p, voltsPerDiv: parseFloat(e.target.value) }))}
                 aria-label="CH2 Volts per Division"
-                className="bg-[#fcf9f2] dark:bg-[#1d382a] border border-[#c8bca4] dark:border-[#2f523f] text-[#0f1f17] dark:text-[#efe6d5] px-1.5 py-0.5 rounded-md text-[11px]"
+                className="bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-500 text-zinc-950 dark:text-zinc-100 px-1.5 py-0.5 rounded-md text-[11px] font-bold"
               >
                 {VOLTS_DIV_STEPS.map((v) => (
                   <option key={v} value={v}>{v} V/div</option>
@@ -370,12 +370,12 @@ export const VirtualDSO: React.FC<VirtualDSOProps> = ({
             </div>
 
             <div className="flex items-center justify-between gap-1">
-              <span className="text-[10px] font-bold text-[#335141] dark:text-[#c8bca4]">TIME/DIV</span>
+              <span className="text-[10px] font-bold text-zinc-700 dark:text-zinc-300">TIME/DIV</span>
               <select
                 value={timebase.timePerDivMs}
                 onChange={(e) => setTimebase((p) => ({ ...p, timePerDivMs: parseFloat(e.target.value) }))}
                 aria-label="Timebase ms per Division"
-                className="bg-[#fcf9f2] dark:bg-[#1d382a] border border-[#c8bca4] dark:border-[#2f523f] text-[#0f1f17] dark:text-[#efe6d5] px-1.5 py-0.5 rounded-md text-[11px]"
+                className="bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-500 text-zinc-950 dark:text-zinc-100 px-1.5 py-0.5 rounded-md text-[11px] font-bold"
               >
                 {TIME_DIV_STEPS.map((t) => (
                   <option key={t} value={t}>{t} ms/div</option>
@@ -384,8 +384,8 @@ export const VirtualDSO: React.FC<VirtualDSOProps> = ({
             </div>
           </div>
 
-          <form onSubmit={handleVerifyReading} className="space-y-1.5 pt-2 border-t border-[#d4c8ae] dark:border-[#2f523f]">
-            <div className="text-[10px] font-bold uppercase text-[#335141] dark:text-[#c8bca4]">
+          <form onSubmit={handleVerifyReading} className="space-y-1.5 pt-2 border-t-2 border-zinc-950/15 dark:border-zinc-700">
+            <div className="text-[10px] font-bold uppercase text-zinc-700 dark:text-zinc-300">
               {signalMode === 'DC' ? 'Verify CH2 DC Level' : 'Verify CH2 Reading'}
             </div>
             <div className={`grid gap-1.5 ${signalMode === 'DC' ? 'grid-cols-1' : 'grid-cols-2'}`}>
@@ -395,7 +395,7 @@ export const VirtualDSO: React.FC<VirtualDSOProps> = ({
                 placeholder={signalMode === 'DC' ? 'Vout (V)' : 'Vpp (V)'}
                 value={measuredVpp}
                 onChange={(e) => setMeasuredVpp(e.target.value)}
-                className="w-full px-2 py-1 text-[11px] bg-[#fcf9f2] dark:bg-[#1d382a] border border-[#c8bca4] dark:border-[#2f523f] rounded-md text-[#0f1f17] dark:text-[#efe6d5] focus:outline-none focus:border-[#b45309] dark:focus:border-[#e2d4b7]"
+                className="w-full px-2 py-1 text-[11px] bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-500 rounded-md text-zinc-950 dark:text-zinc-100 focus:outline-none"
               />
               {signalMode === 'AC' && (
                 <input
@@ -404,13 +404,13 @@ export const VirtualDSO: React.FC<VirtualDSOProps> = ({
                   placeholder={verificationMode === 'rectifier' ? 'Freq (Hz)' : 'Gain Av'}
                   value={measuredFreqOrGain}
                   onChange={(e) => setMeasuredFreqOrGain(e.target.value)}
-                  className="w-full px-2 py-1 text-[11px] bg-[#fcf9f2] dark:bg-[#1d382a] border border-[#c8bca4] dark:border-[#2f523f] rounded-md text-[#0f1f17] dark:text-[#efe6d5] focus:outline-none focus:border-[#b45309] dark:focus:border-[#e2d4b7]"
+                  className="w-full px-2 py-1 text-[11px] bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-500 rounded-md text-zinc-950 dark:text-zinc-100 focus:outline-none"
                 />
               )}
             </div>
             <button
               type="submit"
-              className="w-full py-1.5 rounded-lg bg-[#162b20] hover:bg-[#1d382a] dark:bg-[#e2d4b7] dark:hover:bg-[#efe6d5] text-[#efe6d5] dark:text-[#0f1f17] font-bold uppercase text-[10px] tracking-wider border border-[#2f523f] dark:border-[#e2d4b7] transition-colors cursor-pointer"
+              className="w-full py-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 font-bold uppercase text-[10px] tracking-wider border-2 border-zinc-950 dark:border-zinc-100 shadow-[2px_2px_0px_0px_#52525b] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer"
             >
               Check Reading
             </button>
@@ -418,10 +418,10 @@ export const VirtualDSO: React.FC<VirtualDSOProps> = ({
 
           {verification && (
             <div
-              className={`animate-drawer-reveal p-1.5 rounded-md border text-[10px] flex items-start gap-1.5 ${
+              className={`animate-drawer-reveal p-1.5 rounded-md border-2 text-[10px] font-bold flex items-start gap-1.5 ${
                 verification.passed
-                  ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-800 dark:text-emerald-300'
-                  : 'bg-rose-500/15 border-rose-500/40 text-rose-800 dark:text-rose-300'
+                  ? 'bg-emerald-500/15 border-emerald-600 text-emerald-800 dark:text-emerald-300'
+                  : 'bg-rose-500/15 border-rose-600 text-rose-800 dark:text-rose-300'
               }`}
             >
               {verification.passed ? (
