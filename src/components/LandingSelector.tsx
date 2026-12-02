@@ -97,7 +97,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
   };
 
   return (
-    <div className="min-h-[calc(100vh-3.25rem)] w-full flex items-center justify-center p-4">
+    <div className="relative min-h-[calc(100vh-3.25rem)] w-full flex items-center justify-center p-4 pb-10">
       <div className="w-full max-w-[660px] bg-white dark:bg-[#141416] border-2 border-zinc-950 dark:border-zinc-200 rounded-xl shadow-[6px_6px_0px_0px_#09090b] dark:shadow-[6px_6px_0px_0px_#3f3f46] overflow-hidden">
         {/* Binder Spine Header */}
         <div className="px-4 py-3 bg-zinc-100 dark:bg-[#1c1c1f] border-b-2 border-zinc-950 dark:border-zinc-700 flex items-center justify-between gap-2">
@@ -234,6 +234,18 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
           </form>
         )}
       </div>
+
+      <p className="absolute bottom-3 right-4 font-mono text-[11px] text-zinc-600 dark:text-zinc-400 select-none">
+        made by{' '}
+        <a
+          href="https://www.linkedin.com/in/ishravan07"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 text-zinc-900 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white transition-colors"
+        >
+          shravan
+        </a>
+      </p>
     </div>
   );
 };
