@@ -85,8 +85,6 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
     }
   }, []);
 
-  const selectedMeta = EXPERIMENTS_CATALOG.find((e) => e.id === selectedId) || EXPERIMENTS_CATALOG[0];
-
   const handleProceed = (e: React.FormEvent) => {
     e.preventDefault();
     if (selectedId === 'expt7') {
@@ -209,20 +207,12 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
                       </span>
                       <span className="text-xs font-semibold truncate">{exp.shortName}</span>
                     </div>
-                    <span className="hidden sm:inline font-mono text-[10px] text-zinc-600 dark:text-zinc-400 truncate max-w-[180px]">
-                      {exp.kitName}
-                    </span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t-2 border-zinc-950/15 dark:border-zinc-800">
-              <div className="text-[11px] font-mono text-zinc-700 dark:text-zinc-400 min-w-0 truncate">
-                <span className="text-zinc-950 dark:text-zinc-100 font-bold">{selectedMeta.code}:</span>{' '}
-                {selectedMeta.description}
-              </div>
-
+            <div className="flex items-center justify-end gap-3 pt-2 border-t-2 border-zinc-950/15 dark:border-zinc-800">
               <button
                 type="submit"
                 className="px-5 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 font-mono text-xs font-bold uppercase tracking-wider border-2 border-zinc-950 dark:border-zinc-100 shadow-[3px_3px_0px_0px_#52525b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center justify-center gap-1.5 cursor-pointer shrink-0"

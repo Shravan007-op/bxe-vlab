@@ -27,6 +27,7 @@ Single-page React + Vite + TypeScript + Tailwind CSS v4 virtual laboratory for *
 ## Repository File Map
 
 ### Entry & Global Styling
+- `README.md` — Project overview, experiment list, and local development/test commands (`npm run dev`, `npm run build`, `npm test`).
 - `index.html` — Google Fonts (`Plus Jakarta Sans`, `IBM Plex Sans`, `JetBrains Mono`), monochrome `bg-[#f4f4f0] dark:bg-[#09090b]` body, and metadata synced with `metadata.json`.
 - `src/index.css` — Tailwind CSS v4 entry, `#09090b`/`#141416`/`#f4f4f0`/`zinc-*` bench tokens, `.allow-round` circular utility, CRT `.dso-scanlines`, and keyframes (`benchEnter`, `drawerReveal`, `fileUnfold`, `staggerPop`, `wireSnapPop`, `wireGhostFade`) with `@media (prefers-reduced-motion: reduce)` overrides.
 - `src/main.tsx` — React root mount entry.
@@ -36,7 +37,7 @@ Single-page React + Vite + TypeScript + Tailwind CSS v4 virtual laboratory for *
 ### Shared Bench Hardware Components
 - `src/components/TopBar.tsx` — Compact monochrome Neobrutalist bench strip (`Back to Menu`, active `EXP-0x` tag, `User Manual` modal toggle, Light/Dark toggle).
 - `src/components/UserManualModal.tsx` — Built-in accessible user manual & laboratory guide with tabbed walkthroughs for multi-wire socket stacking, mandatory ground wiring, experiment steps, and FAQ.
-- `src/components/LandingSelector.tsx` — Physical **BXE Lab File / Binder** closed cover with **"Open Lab File"** (`animate-file-unfold` + `animate-stagger-pop` 6-experiment index, `Instant Open` option, `prefers-reduced-motion` + `?autostart=1` support, synced `<select>` dropdown + clickable index rows, and **Proceed** launcher; selecting `expt7` (`EXP-07/08`) and clicking **Proceed** redirects to `https://icsimulator.vercel.app/`).
+- `src/components/LandingSelector.tsx` — Physical **BXE Lab File / Binder** closed cover with **"Open Lab File"** (`animate-file-unfold` + `animate-stagger-pop` 6-experiment index displaying experiment code & title without right-side `kitName` labels, `Instant Open` option, `prefers-reduced-motion` + `?autostart=1` support, synced `<select>` dropdown + clickable index rows, **Proceed** launcher, and subtle bottom-right `"made by shravan"` LinkedIn credit; selecting `expt7` (`EXP-07/08`) and clicking **Proceed** redirects to `https://icsimulator.vercel.app/`).
 - `src/components/PatchWireCanvas.tsx` — 16:9 interactive board canvas (`boardImageUrl`, fixed aspect ratio, `z-30` banana-jack socket buttons layered above `z-20` SVG cords with `pointer-events-none` on cord endpoint circles so multiple cords can stack onto the same socket without deleting existing wires) with saggy catenary cubic Bézier cables (`sag = Math.min(135, Math.max(20, 14 + dist * 0.27))`), stacked-wire count badges, circular socket snap highlight rings (`animate-wire-snap`), 180ms ghost unplug fade (`animate-wire-ghost`), mid-span click/right-click cord removal, `Clear (N)`, and `Auto Patch`.
 - `src/components/RotaryKnob.tsx` — Hardware rotary dial (`pointer` drag, mouse wheel, arrow keys, `-`/`+` fine buttons).
 - `src/components/VirtualDSO.tsx` — Dual-trace Tektronix-style CRT oscilloscope (yellow CH1 + gray-white `#f4f4f5` CH2) with `ch1Connected`/`ch2Connected` trace & `UNWIRED` HUD gating, `signalMode` (`'AC' | 'DC'`), `prefers-reduced-motion` static trace fallback, and measurement verification form.
