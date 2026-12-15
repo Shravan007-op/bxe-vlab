@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ExperimentId } from '../types/lab';
-import { ChevronRight, FolderClosed, FolderOpen, Zap } from 'lucide-react';
+import { ChevronRight, FolderClosed, FolderOpen } from 'lucide-react';
 
 interface CatalogEntry {
   id: ExperimentId;
@@ -76,7 +76,6 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
     }
     return false;
   });
-  const [instantOpen, setInstantOpen] = useState<boolean>(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -138,24 +137,12 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
                 <span>Open Lab File</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setInstantOpen(true);
-                  setIsFileOpen(true);
-                }}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-zinc-100 dark:bg-[#1c1c1f] dark:hover:bg-zinc-800 text-zinc-900 dark:text-zinc-200 border-2 border-zinc-950 dark:border-zinc-500 shadow-[2px_2px_0px_0px_#09090b] dark:shadow-[2px_2px_0px_0px_#3f3f46] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none font-mono text-[11px] font-bold uppercase cursor-pointer transition-all"
-              >
-                <Zap className="w-3.5 h-3.5" />
-                <span>Instant Open</span>
-              </button>
             </div>
           </div>
         ) : (
           <form
             onSubmit={handleProceed}
-            className={`p-5 space-y-4 ${instantOpen ? '' : 'animate-file-unfold'}`}
+            className="p-5 space-y-4 animate-file-unfold"
           >
             <div className="space-y-1.5">
               <label
@@ -186,10 +173,8 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectExperi
                     key={exp.id}
                     type="button"
                     onClick={() => setSelectedId(exp.id)}
-                    style={instantOpen ? undefined : { animationDelay: `${idx * 42}ms` }}
-                    className={`w-full text-left px-3 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                      instantOpen ? '' : 'animate-stagger-pop'
-                    } ${
+                    style={{ animationDelay: `${idx * 42}ms` }}
+                    className={`w-full text-left px-3 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer animate-stagger-pop ${
                       isSelected
                         ? 'bg-zinc-200 dark:bg-[#1c1c1f] text-zinc-950 dark:text-white font-bold'
                         : 'hover:bg-zinc-200/60 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-300'

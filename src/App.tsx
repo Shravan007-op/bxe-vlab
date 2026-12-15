@@ -1,8 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ExperimentId } from './types/lab';
 import { TopBar } from './components/TopBar';
 import { LandingSelector, EXPERIMENTS_CATALOG } from './components/LandingSelector';
 import { UserManualModal } from './components/UserManualModal';
+import {
+  ThemeMode,
+  ThemeTransitionRequest,
+  VenomThemeTransition,
+} from './components/VenomThemeTransition';
 import { Expt1ComponentResistor } from './components/experiments/Expt1ComponentResistor';
 import { Expt3DiodeVI } from './components/experiments/Expt3DiodeVI';
 import { Expt4BridgeRectifier } from './components/experiments/Expt4BridgeRectifier';
@@ -27,13 +32,16 @@ export function App() {
 
   const [isUserManualOpen, setIsUserManualOpen] = useState(false);
 
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+  const [theme, setTheme] = useState<ThemeMode>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('bxe_theme');
       if (saved === 'light' || saved === 'dark') return saved;
     }
     return 'dark';
   });
+
+  const [themeTransition, setThemeTransition] = useState<ThemeTransitionRequest | null>(null);
+  const transitionIdRef = useRef(1);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -44,6 +52,34 @@ export function App() {
     }
     localStorage.setItem('bxe_theme', theme);
   }, [theme]);
+
+  const handleToggleTheme = useCallback(
+    (origin?: { x: number; y: number }) => {
+      const baseTheme = themeTransition ? themeTransition.targetTheme : theme;
+      const nextTheme: ThemeMode = baseTheme === 'dark' ? 'light' : 'dark';
+      transitionIdRef.current += 1;
+      setThemeTransition({
+        id: transitionIdRef.current,
+        targetTheme: nextTheme,
+        origin,
+      });
+    },
+    [theme, themeTransition],
+  );
+
+  const handleCommitTheme = useCallback((nextTheme: ThemeMode) => {
+    const root = document.documentElement;
+    if (nextTheme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    setTheme(nextTheme);
+  }, []);
+
+  const handleTransitionComplete = useCallback(() => {
+    setThemeTransition(null);
+  }, []);
 
   useEffect(() => {
     initCtfEnvironment();
@@ -145,7 +181,7 @@ export function App() {
         onBackToMenu={handleReturnToHomepage}
         onOpenUserManual={() => setIsUserManualOpen(true)}
         theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        onToggleTheme={handleToggleTheme}
       />
 
       <main className="flex-1">
@@ -159,6 +195,11 @@ export function App() {
       </main>
 
       <UserManualModal isOpen={isUserManualOpen} onClose={() => setIsUserManualOpen(false)} />
+      <VenomThemeTransition
+        request={themeTransition}
+        onCommitTheme={handleCommitTheme}
+        onComplete={handleTransitionComplete}
+      />
     </div>
   );
 }

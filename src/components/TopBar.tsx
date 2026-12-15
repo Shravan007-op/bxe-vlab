@@ -10,7 +10,7 @@ interface TopBarProps {
   hasPhotoRef?: boolean;
   onOpenPhotoRef?: () => void;
   theme: 'dark' | 'light';
-  onToggleTheme: () => void;
+  onToggleTheme: (origin?: { x: number; y: number }) => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
@@ -23,6 +23,14 @@ export const TopBar: React.FC<TopBarProps> = ({
   theme,
   onToggleTheme,
 }) => {
+  const handleThemeClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    onToggleTheme({
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    });
+  };
+
   return (
     <header className="w-full h-13 bg-white dark:bg-[#121214] border-b-2 border-zinc-950 dark:border-zinc-700 sticky top-0 z-40">
       <div className="max-w-[1440px] mx-auto h-full px-4 flex items-center justify-between gap-3">
@@ -75,7 +83,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           <button
             type="button"
-            onClick={onToggleTheme}
+            onClick={handleThemeClick}
             className="flex items-center justify-center w-8 h-8 rounded-lg bg-white hover:bg-zinc-100 dark:bg-[#1c1c1f] dark:hover:bg-zinc-800 text-zinc-950 dark:text-zinc-100 border-2 border-zinc-950 dark:border-zinc-400 shadow-[2px_2px_0px_0px_#09090b] dark:shadow-[2px_2px_0px_0px_#3f3f46] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer shrink-0"
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
