@@ -23,16 +23,79 @@ BXE VLab is a single-page web app that replicates the physical electronics train
 
 ---
 
-## How It Works
+## System Workflow
+
+A single view of how user actions move through the board UI, wiring checks, local physics solvers, oscilloscope traces, and the Diode V-I graph:
 
 ```mermaid
-flowchart LR
-    A["Pick Experiment"] --> B["Patch Wires on Board"]
-    B --> C["Verify Ground & Loops"]
-    C --> D["Turn Knobs"]
-    D --> E["View Live DSO / Graph"]
-    E --> F["Note Readings"]
+flowchart TB
+    subgraph SELECTION["EXPERIMENT SELECTION"]
+        direction TB
+        STUDENT(("Student")) -->|"opens lab"| MAIN["App entry point<br/>main.tsx"]
+        MAIN -->|"renders app"| APP["Lab app<br/>App.tsx"]
+        APP -->|"selects experiment"| SELECTOR["Experiment selector<br/>LandingSelector.tsx"]
+    end
+
+    subgraph EXPERIMENTS["EXPERIMENTS"]
+        direction LR
+        E1["Component ID & Resistor<br/>Expt1ComponentResistor.tsx"]
+        E3["Diode V-I<br/>Expt3DiodeVI.tsx"]
+        E4["Bridge Rectifier<br/>Expt4BridgeRectifier.tsx"]
+        E5["BJT CE Amplifier<br/>Expt5BjtAmplifier.tsx"]
+        E6["IC 741 Op-Amp<br/>Expt6OpAmp741.tsx"]
+    end
+
+    subgraph TRAINER["VIRTUAL TRAINER"]
+        direction LR
+        PWC["Patch wire canvas<br/>PatchWireCanvas.tsx"]
+        C3D["3D component viewer<br/>Component3DCanvas.tsx"]
+        KIT["Kit boards & replicas<br/>public/kits/*.jpeg, BoardReplicas.tsx"]
+    end
+
+    subgraph ANALYSIS["CIRCUIT ANALYSIS"]
+        direction LR
+        CONN["Circuit connectivity (BFS)<br/>circuitConnectivity.ts"]
+        DIO["Diode physics (Shockley)<br/>diodePhysics.ts"]
+        ANA["Analog physics<br/>analogPhysics.ts"]
+        RES["Resistor decoder<br/>resistorPhysics.ts"]
+    end
+
+    subgraph OUTPUTS["READINGS & GRAPHS"]
+        direction LR
+        DSO["Virtual dual-trace DSO<br/>VirtualDSO.tsx"]
+        GRAPH["Diode V-I canvas graph<br/>(plotted from logged notes)"]
+        NOTES["Observation table &<br/>CSV export / cut-in est."]
+    end
+
+    SELECTOR -->|"opens experiment"| EXPERIMENTS
+    SELECTOR -->|"EXP-07/08 redirect"| EXT["icsimulator.vercel.app"]
+
+    E1 -->|"shows 3D model"| C3D
+    E1 -->|"decodes bands"| RES
+    E3 & E4 & E5 & E6 -->|"patches wires"| PWC
+    PWC -->|"renders over"| KIT
+    PWC -->|"PatchWire[] graph"| CONN
+
+    CONN -->|"isReady + GND check"| DIO
+    CONN -->|"isReady + C1/C2/R1/Rf"| ANA
+    E3 -->|"Vin + bias mode"| DIO
+    E4 & E5 & E6 -->|"knob & switch state"| ANA
+
+    DIO -->|"Vd, Id (mA / uA)"| NOTES
+    NOTES -->|"Note clicked (obs.length > 0)"| GRAPH
+    ANA -->|"CH1 / CH2 waveforms"| DSO
+    CONN -->|"probe gating (UNWIRED)"| DSO
 ```
+
+### How Calculations & Graphs Work
+
+- **Wiring Gate (`circuitConnectivity.ts`):** Every analog board starts disconnected (`wires = []`). On each patch change, a pure BFS graph traversal checks whether signal, meter/probe, power, and ground/return loops are complete. Until `isReady` is true, meters stay at zero and oscilloscope channels show `UNWIRED`.
+- **Diode Solver & V-I Graph (`diodePhysics.ts`, `Expt3DiodeVI.tsx`):** `solveDiodeCircuit(vin, isReverse)` solves `Vin = Vd + Id * Rs` for a 1N4007 silicon diode using bracketed Newton-Raphson (forward cut-in around `0.62-0.70 V`, reverse leakage in `uA`, avalanche breakdown at `28 V`). Clicking **Note** appends the live reading to `observations[]`. The **V-I graph stays hidden at 0 readings** and dynamically plots auto-scaled axes once readings are logged: Forward (`+Vd` vs `+Id mA`, emerald) and Reverse (`-Vd` vs `-Id uA`, amber), with cut-in estimation and CSV export (`diode-observations-*.csv`).
+- **Analog Waveform Solvers (`analogPhysics.ts`, `VirtualDSO.tsx`):**
+  - *Bridge Rectifier:* Pre-warms 4 AC cycles through a steady-state RC charge/discharge loop (`C1 = 100 uF`, `C2 = 1000 uF`, or `1100 uF` parallel) with a `1.4 V` bridge drop.
+  - *BJT CE Amplifier:* Computes bypassed gain (`Av = 150.0` at `12 V VCC`), `180 deg` phase inversion, `Rac = Rc || RL` load current, and clipping limits.
+  - *IC 741 Op-Amp:* Computes Inverting/Non-Inverting AC or DC output clamped at `+/-10.5 V` along with `Iin`, `If`, and `Idiv` KCL branch currents.
+- **Resistor Decoder (`resistorPhysics.ts`):** Maps 4-band color selections directly to resistance, multiplier, and tolerance, verified against the interactive quiz in `EXP-01`.
 
 ## Module Breakdown
 
@@ -132,8 +195,9 @@ The dev server starts on `http://localhost:3000`.
 - [x] Origin-aware dark/light canvas tendril theme transition with reduced-motion fallback
 - [x] User Manual modal and external Digital IC Trainer redirect (`EXP-07/08`)
 - [x] 14 unit tests covering physics solvers and wiring evaluators
+- [x] Diode observation CSV export (`diode-observations-*.csv`)
 - [ ] Draggable multimeter probes for node-to-node continuity and voltage checks
-- [ ] CSV / PDF export for observation tables and plotted V-I curves
+- [ ] PDF export for all experiment observation tables and plotted curves
 - [ ] Instructor fault-injection mode (open resistor, shorted capacitor, lifted ground)
 - [ ] Full keyboard navigation for patching banana-jack sockets
 - [ ] SPICE netlist (`.cir`) export from patched board wiring
